@@ -1037,6 +1037,26 @@ body.theme-light tr.row-relegation {
   max-width: 720px;
 }
 
+#modalBackup {
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+
+#modalBackup .modal-content {
+  max-height: 100%;
+}
+
+#modalBackup .modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg-card);
+}
+
+#modalBackup .btn-close {
+  min-width: 44px;
+  min-height: 44px;
+}
+
 .modal-header {
   padding: 16px 20px;
   border-bottom: 1px solid var(--border-color);

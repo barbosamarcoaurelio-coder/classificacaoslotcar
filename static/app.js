@@ -652,8 +652,26 @@ function setupEventListeners() {
 
   // Backup e Restauração
   document.getElementById("btnBackupModal")?.addEventListener("click", () => openModal("modalBackup"));
-  document.getElementById("btnDownloadBackup")?.addEventListener("click", () => {
-    window.location.href = "/api/backup/export";
+  document.getElementById("btnDownloadBackup")?.addEventListener("click", async () => {
+    const button = document.getElementById("btnDownloadBackup");
+    button.disabled = true;
+    try {
+      const response = await fetch("/api/backup/export");
+      if (!response.ok) throw new Error("Não foi possível baixar o backup.");
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `backup-slot-car-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (error) {
+      alert("Erro ao baixar backup: " + error.message);
+    } finally {
+      button.disabled = false;
+    }
   });
   document.getElementById("btnUploadRestore")?.addEventListener("click", handleRestoreBackup);
 
