@@ -145,6 +145,22 @@ escolha **Salvar imagem**, repetindo por subdivisão. Sem suporte a arquivos no
 compartilhamento, o PNG é baixado; abra Downloads/Arquivos para salvar ou enviar.
 A biblioteca html2canvas 1.4.1 está incluída localmente no cache da PWA.
 
+### Lançamento manual por subdivisão
+
+Na Classificação, entre como administrador, selecione o campeonato e a
+subdivisão e toque em **Lançar resultado**. Confira etapa e data; toque nos
+pilotos na ordem de chegada, busque por nome ou apelido, ou cadastre um novo.
+O cadastro é imediato, mesmo se o lançamento for cancelado. Reordene ou
+desfaça, confira os pontos e grave. As demais subdivisões são preservadas;
+ausentes recebem zero nas etapas disputadas e a final usa a dobra configurada.
+A classificação volta filtrada e está pronta para exportação.
+
+Uma substituição manual exige confirmação. Na importação posterior do blog,
+compare cada resultado manual e escolha manter ou substituir. O histórico da
+etapa registra usuário, data, ordem, cadastros e decisões; dados antigos de
+auditoria continuam disponíveis. Atualize a página se outro administrador
+alterar o mesmo resultado durante a conferência.
+
 ## 💾 Como fazer backup dos dados
 
 - **Download do Backup:** Na aba **Categorias**, clique em **"💾 Backup / Restaurar"** > **"Download do Backup (JSON)"**. O arquivo completo é baixado com todas as categorias, pilotos, tabelas, campeonatos e resultados.

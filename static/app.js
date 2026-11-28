@@ -194,6 +194,7 @@ function populateChampionshipSelect(championships) {
   sel.disabled = championships.length === 0;
   document.getElementById("btnSearchBlog").disabled = sel.disabled;
   document.getElementById("btnNewStageWizard").disabled = sel.disabled;
+  document.getElementById("btnManualStage").disabled = sel.disabled;
   document.getElementById("btnExportClassification").disabled = sel.disabled;
   if (!championships.length) {
     const opt = document.createElement("option");
@@ -408,12 +409,15 @@ function renderChampionshipsList() {
       const eNum = idx + 1;
       const hasRes = Object.values(c.resultados).some(subRes => subRes.some(r => r.etapa === eNum));
       const hasBlog = c.fontes_blog && c.fontes_blog[String(eNum)];
+      const stageStatus = c.subdivisoes.map(s =>
+        `${s.subdivisao} ${(c.resultados[s.subdivisao] || []).some(r => r.etapa === eNum) ? "✓" : "pendente"}`
+      ).join(" · ");
       
       etapasHtml += `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border-color);font-size:12px;">
           <span>
             <strong>Etapa ${eNum}</strong> (${dt}): 
-            ${hasRes ? '<span style="color:#4caf50;font-weight:bold;">Concluída</span>' : '<span style="color:var(--text-muted);">Aguardando</span>'}
+            <span class="text-muted">${stageStatus}</span>
           </span>
           <div style="display:flex;gap:4px;">
             ${hasBlog || hasRes ? `<button class="btn btn-sm btn-outline" onclick="openAuditModal(${c.id}, ${eNum})">Auditoria</button>` : ''}
@@ -916,6 +920,7 @@ function renderWizardStep2(parsed) {
       tbody.appendChild(tr);
     });
   });
+  renderBlogManualComparison();
 }
 
 // Salvar Resultados do Wizard
@@ -968,8 +973,21 @@ async function handleSaveWizardResults() {
     alert("Confira o número, a data e os resultados da etapa antes de salvar.");
     return;
   }
+  const decisoes_manuais = {};
+  const resultados_manuais_conferidos = {};
+  for (const sub of Object.keys(resultados_por_subdivisao)) {
+    const result = (camp.resultados[sub] || []).find(item => item.etapa === etapa && isManualResult(camp, sub, item));
+    if (!result) continue;
+    const choice = document.getElementById(`blogDecision_${sub}`);
+    if (!choice || !choice.value) {
+      alert(`Escolha manter ou substituir o resultado manual de ${sub}.`);
+      return;
+    }
+    decisoes_manuais[sub] = choice.value;
+    resultados_manuais_conferidos[sub] = result.ordem_de_chegada;
+  }
   const existing = Object.keys(resultados_por_subdivisao).some(sub =>
-    (camp.resultados[sub] || []).some(result => result.etapa === etapa));
+    decisoes_manuais[sub] !== "manter" && (camp.resultados[sub] || []).some(result => result.etapa === etapa));
   if (existing && !confirm("Esta etapa já tem resultados cadastrados. Deseja substituir os resultados das subdivisões conferidas?")) return;
   const btn = document.getElementById("btnWizardSave");
   btn.disabled = true;
@@ -984,10 +1002,12 @@ async function handleSaveWizardResults() {
         etapa,
         data,
         resultados_por_subdivisao,
-        origem: url_blog ? "blog" : "manual",
+        origem: "blog",
         url_blog: url_blog || null,
         auditoria_detalhes,
         novos_apelidos,
+        decisoes_manuais,
+        resultados_manuais_conferidos,
         substituir_existentes: existing
       })
     });
@@ -1057,6 +1077,49 @@ async function openAuditModal(championshipId, etapa) {
       ${audit.url ? `<p style="font-size:12px;margin:8px 0;"><strong>Link do Blog:</strong> <a href="${audit.url}" target="_blank" rel="noopener" style="color:var(--flag-yellow);">${audit.url}</a></p>` : ''}
       ${subsAuditHtml || '<p class="text-muted">Sem detalhes de pilotos registrados para esta etapa.</p>'}
     `;
+    if (audit.historico || audit.ordem_de_chegada) {
+      content.replaceChildren();
+      [...(audit.historico || []), audit].reverse().forEach(entry => {
+        const card = document.createElement("div");
+        card.className = "card-option";
+        const heading = document.createElement("h4");
+        heading.textContent = `${entry.origem || "Origem não informada"} · ${entry.registrado_em || "Data não informada"} · ${entry.usuario || "Usuário não informado"}`;
+        card.appendChild(heading);
+        const details = entry.ordem_de_chegada || {};
+        Object.entries(details).forEach(([sub, names]) => {
+          const line = document.createElement("p");
+          line.textContent = `${sub}: ${names.map((name, i) => `${i + 1}º ${name}`).join(" · ")}`;
+          card.appendChild(line);
+        });
+        if (!entry.ordem_de_chegada) {
+          Object.entries(entry.por_subdivisao || {}).forEach(([sub, rows]) => {
+            if (!Array.isArray(rows)) return;
+            const line = document.createElement("p");
+            line.textContent = `${sub}: ${rows.map(item => `${item.pos_no_blog}º ${item.nome_no_blog} → ${item.piloto}`).join(" · ")}`;
+            card.appendChild(line);
+          });
+        }
+        if (entry.pilotos_cadastrados?.length) {
+          const line = document.createElement("p");
+          line.textContent = `Pilotos cadastrados: ${entry.pilotos_cadastrados.join(", ")}`;
+          card.appendChild(line);
+        }
+        Object.entries(entry.decisoes_manuais || {}).forEach(([sub, decision]) => {
+          const line = document.createElement("p");
+          line.textContent = `${sub}: ${decision === "manter" ? "mantido resultado manual" : "substituído pelo blog"}`;
+          card.appendChild(line);
+        });
+        if (entry.url) {
+          const link = document.createElement("a");
+          link.href = entry.url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = entry.url;
+          card.appendChild(link);
+        }
+        content.appendChild(card);
+      });
+    }
   } catch (err) {
     content.innerHTML = `<div class="alert-error">${err.message}</div>`;
   }

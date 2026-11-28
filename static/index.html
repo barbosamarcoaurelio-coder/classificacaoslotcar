@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="/static/icon-192.png">
   <link rel="apple-touch-icon" sizes="512x512" href="/static/icon-512.png">
 
-  <link rel="stylesheet" href="/static/style.css?v=6">
+  <link rel="stylesheet" href="/static/style.css?v=7">
 </head>
 <body class="theme-dark">
 
@@ -89,6 +89,7 @@
         </div>
 
         <div class="actions-bar">
+          <button id="btnManualStage" class="btn btn-primary admin-only hidden">Lançar resultado</button>
           <button id="btnSearchBlog" class="btn btn-outline admin-only hidden">Buscar etapas no blog</button>
           <button id="btnNewStageWizard" class="btn btn-primary admin-only hidden">
             ⚡ Lançar / Importar Etapa
@@ -309,6 +310,44 @@
   </div>
 
   <!-- Modal Wizard Lançar / Importar Etapa -->
+  <div id="modalManualStage" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="manualTitle">
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h3 id="manualTitle">Lançar resultado</h3>
+        <button class="btn-close" aria-label="Fechar" onclick="closeModal('modalManualStage')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="manualCampName"></p>
+        <div class="form-row">
+          <div class="form-group col-half"><label for="manualStage">Etapa</label><select id="manualStage" class="form-control"></select></div>
+          <div id="manualSubGroup" class="form-group col-half"><label for="manualSub">Subdivisão</label><select id="manualSub" class="form-control"></select></div>
+          <div class="form-group col-half"><label for="manualDate">Data da corrida</label><input id="manualDate" type="date" class="form-control"></div>
+        </div>
+        <p id="manualStatus" role="status"></p>
+        <div id="manualEntry">
+          <h4>Pilotos da subdivisão</h4>
+          <p class="text-muted">Toque na ordem de chegada. Os demais serão considerados ausentes.</p>
+          <div id="manualGrid" class="manual-grid"></div>
+          <div class="form-group"><label for="manualSearch">Buscar piloto ou apelido</label><input id="manualSearch" class="form-control" autocomplete="off"></div>
+          <div id="manualSearchResults" class="manual-grid"></div>
+          <h4>Ordem de chegada</h4>
+          <div id="manualOrder"></div>
+          <button id="manualUndo" class="btn btn-outline manual-button">Desfazer último</button>
+          <button id="manualReview" class="btn btn-primary manual-button">Conferir e gravar</button>
+        </div>
+        <div id="manualReviewPanel" class="hidden">
+          <h4 id="manualReviewTitle"></h4>
+          <div id="manualReviewList"></div>
+          <div class="modal-footer">
+            <button id="manualBack" class="btn btn-outline">Voltar</button>
+            <button id="manualSave" class="btn btn-primary">Gravar resultado</button>
+          </div>
+        </div>
+        <p id="manualError" class="alert-error hidden" role="alert"></p>
+      </div>
+    </div>
+  </div>
+
   <div id="modalStageWizard" class="modal-backdrop hidden">
     <div class="modal-content modal-lg">
       <div class="modal-header">
@@ -375,6 +414,7 @@
           <p class="text-muted">Confira a ordem de chegada de cada subdivisão. Nomes não reconhecidos podem ser vinculados a pilotos existentes ou cadastrados como novos.</p>
 
           <div id="wizardSubdivisionsContainer"></div>
+          <div id="wizardManualComparison"></div>
 
           <div class="modal-footer">
             <button type="button" class="btn btn-outline" id="btnWizardBack">Voltar</button>
@@ -586,7 +626,8 @@
 
   <script src="/static/html2canvas-1.4.1.min.js"></script>
   <script src="/static/classification-export.js?v=1"></script>
-  <script src="/static/app.js?v=11"></script>
+  <script src="/static/app.js?v=12"></script>
+  <script src="/static/manual-stage.js?v=1"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {

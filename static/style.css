@@ -19,6 +19,32 @@
   --header-height: 60px;
 }
 
+.manual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+
+.manual-grid .btn, .manual-order-row .btn, .manual-button {
+  min-height: 48px;
+}
+
+.manual-order-row {
+  display: flex;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+.manual-order-row .manual-name {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.manual-button { margin: 8px 4px 8px 0; }
+.manual-difference { color: #e85c49; font-weight: bold; }
+
 body.theme-light {
   --bg-app: #f2f2f7;
   --bg-card: #ffffff;

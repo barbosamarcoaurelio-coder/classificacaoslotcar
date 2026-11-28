@@ -1,6 +1,6 @@
 import json
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Any, Optional, Literal
 
 import httpx
@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from app.ranking import RankingCategory, calculate_rankings, identify_ranking_category
 
 from app.db import (
-    init_db, get_db, export_backup_json, restore_backup_json, generate_calendar
+    init_db, get_db, export_backup_json, restore_backup_json, generate_calendar, is_postgres
 )
 from app.auth import (
     verify_password, hash_password, create_session_token, verify_session_token
@@ -354,13 +354,29 @@ class SaveStageResultsRequest(BaseModel):
     auditoria_detalhes: Optional[Dict[str, Any]] = None # detalhes do blog se aplicável
     novos_apelidos: Optional[Dict[str, str]] = None # piloto -> novo apelido a salvar
     substituir_existentes: bool = False
+    decisoes_manuais: Optional[Dict[str, str]] = None
+    resultados_manuais_conferidos: Optional[Dict[str, List[str]]] = None
+    pilotos_novos: Optional[List[str]] = None
+    lancamento_manual: bool = False
+    resultado_conferido: Optional[List[str]] = None
+
+def is_manual_result(result, sub, etapa, resultados, auditoria):
+    if "origem" in result:
+        return result["origem"] == "manual"
+    audit = auditoria.get(str(etapa), {})
+    if audit.get("origem") != "manual":
+        return False
+    details = audit.get("por_subdivisao") or {}
+    divisions = [name for name, items in resultados.items() if any(item["etapa"] == etapa for item in items)]
+    return sub in details or (not details and divisions == [sub])
 
 @app.post("/api/stages/save-results")
 def save_stage_results(req: SaveStageResultsRequest, admin: dict = Depends(require_admin)):
     conn = get_db()
     c = conn.cursor()
-    
-    c.execute("SELECT * FROM championships WHERE id = ?", (req.championship_id,))
+    if not is_postgres():
+        c.execute("BEGIN IMMEDIATE")
+    c.execute("SELECT * FROM championships WHERE id = ?" + (" FOR UPDATE" if is_postgres() else ""), (req.championship_id,))
     camp = c.fetchone()
     if not camp:
         conn.close()
@@ -368,24 +384,80 @@ def save_stage_results(req: SaveStageResultsRequest, admin: dict = Depends(requi
         
     cat_nome = camp["categoria"]
     resultados = json.loads(camp["resultados"])
+    auditoria = json.loads(camp["auditoria"])
+    if not 1 <= req.etapa <= camp["etapas"]:
+        conn.close()
+        raise HTTPException(status_code=422, detail="Número de etapa fora do campeonato.")
+    try:
+        datetime.strptime(req.data, "%Y-%m-%d")
+    except ValueError:
+        conn.close()
+        raise HTTPException(status_code=422, detail="Data da etapa inválida.")
+    if req.origem not in ("manual", "blog") or not req.resultados_por_subdivisao:
+        conn.close()
+        raise HTTPException(status_code=422, detail="Informe a origem e os resultados.")
+    if req.lancamento_manual:
+        subs = {s["subdivisao"] for s in json.loads(camp["subdivisoes"])}
+        if req.origem != "manual" or len(req.resultados_por_subdivisao) != 1:
+            conn.close()
+            raise HTTPException(status_code=422, detail="Lance uma subdivisão por vez.")
+        sub, ordem = next(iter(req.resultados_por_subdivisao.items()))
+        if sub not in subs or not ordem or any(not normalize_str(nome) for nome in ordem):
+            conn.close()
+            raise HTTPException(status_code=422, detail="Confira a subdivisão e a ordem de chegada.")
+        identidades = [normalize_str(nome) for nome in ordem]
+        if len(set(identidades)) != len(identidades):
+            conn.close()
+            raise HTTPException(status_code=422, detail="Um piloto aparece mais de uma vez.")
+        atual = next((r for r in resultados.get(sub, []) if r["etapa"] == req.etapa), None)
+        if (atual["ordem_de_chegada"] if atual else None) != req.resultado_conferido:
+            conn.close()
+            raise HTTPException(status_code=409, detail="O resultado mudou desde a abertura. Atualize a página e confira novamente.")
+        outras = {
+            normalize_str(nome)
+            for outra, etapas in resultados.items() if outra != sub
+            for resultado in etapas if resultado["etapa"] == req.etapa
+            for nome in resultado["ordem_de_chegada"]
+        }
+        if outras.intersection(identidades):
+            conn.close()
+            raise HTTPException(status_code=409, detail="Um piloto já tem resultado em outra subdivisão desta etapa.")
+        c.execute("SELECT nome FROM pilots")
+        cadastrados = {r["nome"] for r in c.fetchall()}
+        if any(nome not in cadastrados for nome in ordem):
+            conn.close()
+            raise HTTPException(status_code=422, detail="Todos os pilotos devem estar cadastrados antes de gravar.")
+    decisoes = req.decisoes_manuais or {}
+    conferidos = req.resultados_manuais_conferidos or {}
+    conflitos_manuais = {}
+    for sub, ordem in req.resultados_por_subdivisao.items():
+        atual = next((r for r in resultados.get(sub, []) if r["etapa"] == req.etapa), None)
+        if req.origem == "blog" and atual and is_manual_result(atual, sub, req.etapa, resultados, auditoria):
+            conflitos_manuais[sub] = atual["ordem_de_chegada"]
+            if decisoes.get(sub) not in ("manter", "substituir") or conferidos.get(sub) != atual["ordem_de_chegada"]:
+                conn.close()
+                raise HTTPException(status_code=409, detail="Resultado manual alterado ou ainda não conferido. Reabra a comparação.")
+    resultados_salvar = {
+        sub: ordem for sub, ordem in req.resultados_por_subdivisao.items()
+        if decisoes.get(sub) != "manter" or sub not in conflitos_manuais
+    }
     if not req.substituir_existentes and any(
         result["etapa"] == req.etapa
-        for sub in req.resultados_por_subdivisao for result in resultados.get(sub, [])
+        for sub in resultados_salvar for result in resultados.get(sub, [])
     ):
         conn.close()
         raise HTTPException(status_code=409, detail="Esta etapa já tem resultados. Reabra a conferência e confirme a substituição para salvar.")
     fontes_blog = json.loads(camp["fontes_blog"])
-    auditoria = json.loads(camp["auditoria"])
     datas = json.loads(camp["datas_das_etapas"])
     
     # Atualizar data da etapa no calendário se foi informada
-    if req.etapa <= len(datas):
+    if resultados_salvar and req.etapa <= len(datas):
         datas[req.etapa - 1] = req.data
-    elif req.etapa == len(datas) + 1:
+    elif resultados_salvar and req.etapa == len(datas) + 1:
         datas.append(req.data)
         
     # Salvar resultados de cada subdivisão
-    for sub, ordem in req.resultados_por_subdivisao.items():
+    for sub, ordem in resultados_salvar.items():
         if sub not in resultados:
             resultados[sub] = []
             
@@ -394,7 +466,8 @@ def save_stage_results(req: SaveStageResultsRequest, admin: dict = Depends(requi
         resultados[sub].append({
             "etapa": req.etapa,
             "data": req.data,
-            "ordem_de_chegada": ordem
+            "ordem_de_chegada": ordem,
+            "origem": req.origem
         })
         resultados[sub].sort(key=lambda x: x["etapa"])
         
@@ -418,6 +491,8 @@ def save_stage_results(req: SaveStageResultsRequest, admin: dict = Depends(requi
     # Salvar novos apelidos se houver
     if req.novos_apelidos:
         for p_nome, apelido in req.novos_apelidos.items():
+            if not any(p_nome in ordem for ordem in resultados_salvar.values()):
+                continue
             if apelido and apelido.strip():
                 c.execute("SELECT id, apelidos FROM pilots WHERE nome = ?", (p_nome,))
                 p_row = c.fetchone()
@@ -428,16 +503,26 @@ def save_stage_results(req: SaveStageResultsRequest, admin: dict = Depends(requi
                         c.execute("UPDATE pilots SET apelidos = ? WHERE id = ?", (json.dumps(aps, ensure_ascii=False), p_row["id"]))
                         
     # Registrar auditoria
-    if req.url_blog:
+    if req.url_blog and resultados_salvar:
         fontes_blog[str(req.etapa)] = req.url_blog
         
     audit_entry = {
         "url": req.url_blog or "",
         "origem": req.origem,
-        "registrado_em": datetime.now().isoformat(),
+        "registrado_em": datetime.now(timezone.utc).isoformat(),
+        "usuario": admin.get("email", ""),
+        "ordem_de_chegada": req.resultados_por_subdivisao,
+        "pilotos_cadastrados": req.pilotos_novos or [],
+        "decisoes_manuais": decisoes,
+        "resultados_manuais_conferidos": conflitos_manuais,
         "editado_manualmente": (req.origem == "manual" and str(req.etapa) in fontes_blog),
         "por_subdivisao": req.auditoria_detalhes or {}
     }
+    anterior = auditoria.get(str(req.etapa))
+    historico = list(anterior.get("historico", [])) if anterior else []
+    if anterior:
+        historico.append({k: v for k, v in anterior.items() if k != "historico"})
+    audit_entry["historico"] = historico
     auditoria[str(req.etapa)] = audit_entry
     
     c.execute("""
@@ -638,6 +723,31 @@ class PilotCreate(BaseModel):
     nome: str
     apelidos_no_blog: List[str] = []
     provas: List[Dict[str, str]] # [{"categoria": "Gran Turismo", "subdivisao": "GT1"}]
+
+@app.post("/api/pilots/manual")
+def create_manual_pilot(req: PilotCreate, admin: dict = Depends(require_admin)):
+    nome = req.nome.strip()
+    identidade = normalize_str(nome)
+    if not identidade:
+        raise HTTPException(status_code=422, detail="Informe um nome válido para o piloto.")
+    conn = get_db()
+    try:
+        c = conn.cursor()
+        if not is_postgres():
+            c.execute("BEGIN IMMEDIATE")
+        else:
+            c.execute("LOCK TABLE pilots IN SHARE ROW EXCLUSIVE MODE")
+        c.execute("SELECT nome, apelidos FROM pilots")
+        for piloto in c.fetchall():
+            if identidade in {normalize_str(n) for n in [piloto["nome"], *json.loads(piloto["apelidos"])]}:
+                raise HTTPException(status_code=409, detail=f"Nome ou apelido já cadastrado para {piloto['nome']}.")
+        c.execute("INSERT INTO pilots (nome, apelidos, provas) VALUES (?, ?, ?)",
+                  (nome, "[]", json.dumps(req.provas, ensure_ascii=False)))
+        new_id = c.lastrowid
+        conn.commit()
+        return {"ok": True, "id": new_id}
+    finally:
+        conn.close()
 
 @app.post("/api/pilots")
 def create_pilot(req: PilotCreate, admin: dict = Depends(require_admin)):
