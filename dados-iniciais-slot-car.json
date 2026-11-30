@@ -28,9 +28,7 @@
   {
    "nome": "Brushless",
    "subdivisoes": [
-    "GT1",
-    "GT2",
-    "GT3"
+    "GT1"
    ]
   },
   {
@@ -156,6 +154,10 @@
     {
      "categoria": "Gran Turismo",
      "subdivisao": "GT3"
+    },
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
     }
    ]
   },
@@ -169,6 +171,10 @@
     },
     {
      "categoria": "Gran Turismo",
+     "subdivisao": "GT1"
+    },
+    {
+     "categoria": "Brushless",
      "subdivisao": "GT1"
     }
    ]
@@ -214,6 +220,10 @@
     {
      "categoria": "Gran Turismo",
      "subdivisao": "GT1"
+    },
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
     }
    ]
   },
@@ -252,6 +262,10 @@
     {
      "categoria": "Gran Turismo",
      "subdivisao": "GT3"
+    },
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
     }
    ]
   },
@@ -280,6 +294,10 @@
     {
      "categoria": "Gran Turismo",
      "subdivisao": "GT2"
+    },
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
     }
    ]
   },
@@ -492,6 +510,10 @@
     {
      "categoria": "Gran Turismo",
      "subdivisao": "GT1"
+    },
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
     }
    ]
   },
@@ -506,6 +528,10 @@
     {
      "categoria": "Gran Turismo",
      "subdivisao": "GT2"
+    },
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
     }
    ]
   },
@@ -569,6 +595,10 @@
     },
     {
      "categoria": "Gran Turismo",
+     "subdivisao": "GT1"
+    },
+    {
+     "categoria": "Brushless",
      "subdivisao": "GT1"
     }
    ]
@@ -720,6 +750,10 @@
     {
      "categoria": "Gran Turismo",
      "subdivisao": "GT1"
+    },
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
     }
    ]
   },
@@ -762,6 +796,176 @@
     {
      "categoria": "Gran Turismo",
      "subdivisao": "GT3"
+    }
+   ]
+  },
+  {
+   "nome": "Armando",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Claudinho",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Edu Auto",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Franco",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Gaucho",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "João Paulo",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Léo Santos",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Magrão",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Maicon",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Moita",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "P.Santana",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Rafa Nedder",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Roberto SP",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Ruffus",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Santana",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Silvião",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
+    }
+   ]
+  },
+  {
+   "nome": "Wlad",
+   "apelidos_no_blog": [],
+   "provas": [
+    {
+     "categoria": "Brushless",
+     "subdivisao": "GT1"
     }
    ]
   }
@@ -2157,8 +2361,1497 @@
    }
   },
   {
-   "nome": "V Campeonato Brushless 5500KV",
+   "nome": "Copa dos Campeões 2026 · Brushless 9000KV",
    "categoria": "Brushless",
+   "ranking_categoria": "brushless",
+   "regras_confirmadas": false,
+   "situacao": "encerrado",
+   "incluir_no_ranking": false,
+   "inicio": "2026-08-15",
+   "etapas": 1,
+   "descartes": 0,
+   "periodicidade": "semanal",
+   "ultima_etapa_em_dobro": false,
+   "tabela_pontuacao": "Padrão GT Racing",
+   "datas_das_etapas": [
+    "2026-08-15"
+   ],
+   "subdivisoes": [
+    {
+     "subdivisao": "GT1",
+     "tempo_de_corte": null,
+     "sobem": 0,
+     "rebaixados": 0
+    }
+   ],
+   "resultados": {
+    "GT1": [
+     {
+      "etapa": 1,
+      "data": "2026-08-15",
+      "ordem_de_chegada": [
+       "Claudinho",
+       "Moita",
+       "Moch",
+       "Léo Santos",
+       "Magrão",
+       "João Paulo",
+       "Ruffus",
+       "Dener",
+       "Samuel",
+       "Rafa Nedder",
+       "Franco",
+       "Santana"
+      ]
+     }
+    ]
+   },
+   "fontes_blog": {
+    "1": "https://gtautomodelismo.blogspot.com/2026/08/bs-9000kv-copa-dos-campeoes-2026.html"
+   },
+   "auditoria": {
+    "1": {
+     "url": "https://gtautomodelismo.blogspot.com/2026/08/bs-9000kv-copa-dos-campeoes-2026.html",
+     "origem": "blog",
+     "registrado_em": "2026-11-18T22:19:55.926233",
+     "editado_manualmente": false,
+     "por_subdivisao": {
+      "GT1": [
+       {
+        "pos_no_blog": 1,
+        "nome_no_blog": "Claudinho",
+        "total_voltas": "246.31 (41.1)4.0250",
+        "piloto": "Claudinho",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 1,
+        "titulo_original": "BS 9000KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 2,
+        "nome_no_blog": "Moita",
+        "total_voltas": "245.45 (40.9)4.0577",
+        "piloto": "Moita",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 2,
+        "titulo_original": "BS 9000KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 3,
+        "nome_no_blog": "Moch",
+        "total_voltas": "243.25 (40.5)4.1164",
+        "piloto": "Moch",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 3,
+        "titulo_original": "BS 9000KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 4,
+        "nome_no_blog": "Léo Santos",
+        "total_voltas": "238.69 (39.8)4.0353",
+        "piloto": "Léo Santos",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 4,
+        "titulo_original": "BS 9000KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 5,
+        "nome_no_blog": "Magrão",
+        "total_voltas": "225.14 (37.5)4.1443",
+        "piloto": "Magrão",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 5,
+        "titulo_original": "BS 9000KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 6,
+        "nome_no_blog": "JP",
+        "total_voltas": "222.70 (37.1)4.2294",
+        "piloto": "João Paulo",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 6,
+        "titulo_original": "BS 9000KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 1,
+        "nome_no_blog": "Ruffus",
+        "total_voltas": "238.35 (39.7)4.1193",
+        "piloto": "Ruffus",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT2",
+        "pos_geral_importada": 7,
+        "titulo_original": "BS 9000KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 2,
+        "nome_no_blog": "Dener",
+        "total_voltas": "237.25 (39.5)4.1724",
+        "piloto": "Dener",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT2",
+        "pos_geral_importada": 8,
+        "titulo_original": "BS 9000KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 3,
+        "nome_no_blog": "Samuel",
+        "total_voltas": "228.19 (38.0)4.3113",
+        "piloto": "Samuel",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT2",
+        "pos_geral_importada": 9,
+        "titulo_original": "BS 9000KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 4,
+        "nome_no_blog": "Rafa Nedder",
+        "total_voltas": "223.20 (37.2)4.3149",
+        "piloto": "Rafa Nedder",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT2",
+        "pos_geral_importada": 10,
+        "titulo_original": "BS 9000KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 5,
+        "nome_no_blog": "Franco",
+        "total_voltas": "190.00 (31.7)4.6392",
+        "piloto": "Franco",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT2",
+        "pos_geral_importada": 11,
+        "titulo_original": "BS 9000KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 6,
+        "nome_no_blog": "Santana",
+        "total_voltas": "104.00 (17.3)4.3699",
+        "piloto": "Santana",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT2",
+        "pos_geral_importada": 12,
+        "titulo_original": "BS 9000KV - Copa dos Campeões 2026"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nome": "Copa dos Campeões 2026 · Brushless 5500KV",
+   "categoria": "Brushless",
+   "ranking_categoria": "brushless",
+   "regras_confirmadas": false,
+   "situacao": "encerrado",
+   "incluir_no_ranking": false,
+   "inicio": "2026-08-16",
+   "etapas": 1,
+   "descartes": 0,
+   "periodicidade": "semanal",
+   "ultima_etapa_em_dobro": false,
+   "tabela_pontuacao": "Padrão GT Racing",
+   "datas_das_etapas": [
+    "2026-08-16"
+   ],
+   "subdivisoes": [
+    {
+     "subdivisao": "GT1",
+     "tempo_de_corte": null,
+     "sobem": 0,
+     "rebaixados": 0
+    }
+   ],
+   "resultados": {
+    "GT1": [
+     {
+      "etapa": 1,
+      "data": "2026-08-16",
+      "ordem_de_chegada": [
+       "Rhanan",
+       "Léo Santos",
+       "Claudinho",
+       "João Paulo",
+       "Magrão",
+       "Moita",
+       "Gaucho",
+       "Ruffus",
+       "P.Santana",
+       "Felipe Dutra",
+       "Rafa Nedder",
+       "Dé",
+       "Dener",
+       "Wlad",
+       "Maicon",
+       "Silvião",
+       "Luli",
+       "Tony",
+       "Makalé",
+       "Armando"
+      ]
+     }
+    ]
+   },
+   "fontes_blog": {
+    "1": "https://gtautomodelismo.blogspot.com/2026/08/bs-5500kv-copa-dos-campeoes-2026.html"
+   },
+   "auditoria": {
+    "1": {
+     "url": "https://gtautomodelismo.blogspot.com/2026/08/bs-5500kv-copa-dos-campeoes-2026.html",
+     "origem": "blog",
+     "registrado_em": "2026-11-18T22:19:55.955490",
+     "editado_manualmente": false,
+     "por_subdivisao": {
+      "GT1": [
+       {
+        "pos_no_blog": 1,
+        "nome_no_blog": "Rhanan",
+        "total_voltas": "241.68 (40.3)4.2770",
+        "piloto": "Rhanan",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 1,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 2,
+        "nome_no_blog": "Léo Santos",
+        "total_voltas": "239.63 (39.9)4.2577",
+        "piloto": "Léo Santos",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 2,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 3,
+        "nome_no_blog": "Claudinho",
+        "total_voltas": "238.17 (39.7)4.2856",
+        "piloto": "Claudinho",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 3,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 4,
+        "nome_no_blog": "JP",
+        "total_voltas": "236.24 (39.4)4.3104",
+        "piloto": "João Paulo",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 4,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 5,
+        "nome_no_blog": "Magrão",
+        "total_voltas": "217.39 (36.2)4.4975",
+        "piloto": "Magrão",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 5,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 6,
+        "nome_no_blog": "Moita",
+        "total_voltas": "21.00 (3.5)4.4383",
+        "piloto": "Moita",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 6,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 1,
+        "nome_no_blog": "Gaucho",
+        "total_voltas": "226.46 (37.8)4.3804",
+        "piloto": "Gaucho",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT2",
+        "pos_geral_importada": 7,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 2,
+        "nome_no_blog": "Ruffus",
+        "total_voltas": "223.45 (37.2)4.5143",
+        "piloto": "Ruffus",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT2",
+        "pos_geral_importada": 8,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 3,
+        "nome_no_blog": "P.Santana",
+        "total_voltas": "222.85 (37.2)4.4413",
+        "piloto": "P.Santana",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT2",
+        "pos_geral_importada": 9,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 4,
+        "nome_no_blog": "Felipe",
+        "total_voltas": "220.57 (36.8)4.4252",
+        "piloto": "Felipe Dutra",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT2",
+        "pos_geral_importada": 10,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 5,
+        "nome_no_blog": "Rafa Nedder",
+        "total_voltas": "216.62 (36.1)4.4922",
+        "piloto": "Rafa Nedder",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT2",
+        "pos_geral_importada": 11,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 6,
+        "nome_no_blog": "Dé",
+        "total_voltas": "41.00 (6.8)4.5256",
+        "piloto": "Dé",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT2",
+        "pos_geral_importada": 12,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 1,
+        "nome_no_blog": "Dener",
+        "total_voltas": "213.87 (35.7)4.5160",
+        "piloto": "Dener",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT3",
+        "pos_geral_importada": 13,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 2,
+        "nome_no_blog": "Wlad",
+        "total_voltas": "211.20 (35.2)4.6488",
+        "piloto": "Wlad",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT3",
+        "pos_geral_importada": 14,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 3,
+        "nome_no_blog": "Maicon",
+        "total_voltas": "211.04 (35.2)4.4541",
+        "piloto": "Maicon",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT3",
+        "pos_geral_importada": 15,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 4,
+        "nome_no_blog": "Silvião",
+        "total_voltas": "201.15 (33.5)4.7666",
+        "piloto": "Silvião",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT3",
+        "pos_geral_importada": 16,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 5,
+        "nome_no_blog": "Luli",
+        "total_voltas": "198.87 (33.2)4.4955",
+        "piloto": "Luli",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT3",
+        "pos_geral_importada": 17,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 6,
+        "nome_no_blog": "Tony",
+        "total_voltas": "197.69 (33.0)4.6885",
+        "piloto": "Tony",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT3",
+        "pos_geral_importada": 18,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 7,
+        "nome_no_blog": "Makalé",
+        "total_voltas": "191.75 (32.0)4.7575",
+        "piloto": "Makalé",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT3",
+        "pos_geral_importada": 19,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       },
+       {
+        "pos_no_blog": 8,
+        "nome_no_blog": "Armando",
+        "total_voltas": "178.78 (29.8)4.7924",
+        "piloto": "Armando",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT3",
+        "pos_geral_importada": 20,
+        "titulo_original": "BS 5500KV - Copa dos Campeões 2026"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nome": "IV GT PRÓ Brushless 5500KV 2026",
+   "categoria": "Brushless",
+   "ranking_categoria": "brushless",
+   "regras_confirmadas": false,
+   "situacao": "em_andamento",
+   "incluir_no_ranking": false,
+   "inicio": "2026-09-02",
+   "etapas": 7,
+   "descartes": 0,
+   "periodicidade": "semanal",
+   "ultima_etapa_em_dobro": true,
+   "tabela_pontuacao": "Padrão GT Racing",
+   "datas_das_etapas": [
+    "2026-09-02",
+    "2026-09-09",
+    "2026-09-16",
+    "2026-09-23",
+    "2026-09-30",
+    "2026-10-07",
+    "2026-10-14"
+   ],
+   "subdivisoes": [
+    {
+     "subdivisao": "GT1",
+     "tempo_de_corte": null,
+     "sobem": 0,
+     "rebaixados": 0
+    }
+   ],
+   "resultados": {
+    "GT1": [
+     {
+      "etapa": 1,
+      "data": "2026-09-02",
+      "ordem_de_chegada": [
+       "João Paulo",
+       "Douglas",
+       "Maicon",
+       "Bruno",
+       "Robertinho",
+       "Dé",
+       "Iguatemi",
+       "Adilson Miranda",
+       "Boné"
+      ]
+     },
+     {
+      "etapa": 2,
+      "data": "2026-09-09",
+      "ordem_de_chegada": [
+       "João Paulo",
+       "Douglas",
+       "Maicon",
+       "Bruno",
+       "Robertinho",
+       "Dé",
+       "Iguatemi",
+       "Adilson Miranda",
+       "Boné"
+      ]
+     },
+     {
+      "etapa": 3,
+      "data": "2026-09-16",
+      "ordem_de_chegada": [
+       "Boné",
+       "Robertinho",
+       "João Paulo",
+       "Douglas",
+       "Franco",
+       "Maicon",
+       "Iguatemi",
+       "Adilson Miranda"
+      ]
+     },
+     {
+      "etapa": 4,
+      "data": "2026-09-23",
+      "ordem_de_chegada": [
+       "João Paulo",
+       "Franco",
+       "Gaucho",
+       "Douglas",
+       "Roberto SP",
+       "Boné",
+       "Robertinho",
+       "Iguatemi",
+       "Adilson Miranda"
+      ]
+     },
+     {
+      "etapa": 5,
+      "data": "2026-09-30",
+      "ordem_de_chegada": [
+       "Rhanan",
+       "João Paulo",
+       "Felipe Dutra",
+       "Robertinho",
+       "Douglas",
+       "Ari",
+       "Edson Pedro",
+       "Boné",
+       "Edu Auto",
+       "Maicon"
+      ]
+     },
+     {
+      "etapa": 6,
+      "data": "2026-10-07",
+      "ordem_de_chegada": [
+       "Rhanan",
+       "Boné",
+       "Felipe Dutra",
+       "Robertinho",
+       "João Paulo",
+       "Maicon",
+       "Douglas",
+       "Iguatemi"
+      ]
+     },
+     {
+      "etapa": 7,
+      "data": "2026-10-14",
+      "ordem_de_chegada": [
+       "Rhanan",
+       "João Paulo",
+       "Felipe Dutra",
+       "Iguatemi",
+       "Boné",
+       "Douglas",
+       "Edu Auto",
+       "Robertinho"
+      ]
+     }
+    ]
+   },
+   "fontes_blog": {
+    "1": "https://gtautomodelismo.blogspot.com/2026/11/1-2-etapa-campeonato-brushless-5500kv.html?m=1",
+    "2": "https://gtautomodelismo.blogspot.com/2026/09/2-etapa-gt-pro-brushless-5500kv.html",
+    "3": "https://gtautomodelismo.blogspot.com/2026/09/3-etapa-gt-pro-brushless-5500kv.html",
+    "4": "https://gtautomodelismo.blogspot.com/2026/09/4-etapa-gt-pro-brushless-5500kv.html",
+    "5": "https://gtautomodelismo.blogspot.com/2026/09/5-etapa-gt-pro-brushless-5500kv.html",
+    "6": "https://gtautomodelismo.blogspot.com/2026/10/6-etapa-iv-gt-pro-brushless-5500kv.html",
+    "7": "https://gtautomodelismo.blogspot.com/2026/10/7-etapa-gt-pro-brushless-5500kv.html"
+   },
+   "auditoria": {
+    "1": {
+     "url": "https://gtautomodelismo.blogspot.com/2026/11/1-2-etapa-campeonato-brushless-5500kv.html?m=1",
+     "origem": "blog",
+     "registrado_em": "2026-11-19T01:24:17.908398",
+     "editado_manualmente": false,
+     "por_subdivisao": {
+      "GT1": [
+       {
+        "pos_no_blog": 1,
+        "nome_no_blog": "JP",
+        "total_voltas": "228.69 (38.1)",
+        "piloto": "João Paulo",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "titulo_original": "1ª / 2ª Etapa Campeonato Brushless 5500Kv 2026 - 09/09/2026",
+        "data_original": "2026-09-09",
+        "titulo_corrigido": "1a. Etapa Campeonato Brushless 5500Kv 2026 - 02/09/2026",
+        "data_corrigida": "2026-09-02",
+        "observacao": "Resultado atribuído à primeira etapa de 02/09/2026 por confirmação expressa do administrador."
+       },
+       {
+        "pos_no_blog": 2,
+        "nome_no_blog": "Douglas",
+        "total_voltas": "228.04 (38.0)",
+        "piloto": "Douglas",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "titulo_original": "1ª / 2ª Etapa Campeonato Brushless 5500Kv 2026 - 09/09/2026",
+        "data_original": "2026-09-09",
+        "titulo_corrigido": "1a. Etapa Campeonato Brushless 5500Kv 2026 - 02/09/2026",
+        "data_corrigida": "2026-09-02",
+        "observacao": "Resultado atribuído à primeira etapa de 02/09/2026 por confirmação expressa do administrador."
+       },
+       {
+        "pos_no_blog": 3,
+        "nome_no_blog": "Maicon",
+        "total_voltas": "222.28 (37.1)",
+        "piloto": "Maicon",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "titulo_original": "1ª / 2ª Etapa Campeonato Brushless 5500Kv 2026 - 09/09/2026",
+        "data_original": "2026-09-09",
+        "titulo_corrigido": "1a. Etapa Campeonato Brushless 5500Kv 2026 - 02/09/2026",
+        "data_corrigida": "2026-09-02",
+        "observacao": "Resultado atribuído à primeira etapa de 02/09/2026 por confirmação expressa do administrador."
+       },
+       {
+        "pos_no_blog": 4,
+        "nome_no_blog": "Bruno",
+        "total_voltas": "221.19 (36.9)",
+        "piloto": "Bruno",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "titulo_original": "1ª / 2ª Etapa Campeonato Brushless 5500Kv 2026 - 09/09/2026",
+        "data_original": "2026-09-09",
+        "titulo_corrigido": "1a. Etapa Campeonato Brushless 5500Kv 2026 - 02/09/2026",
+        "data_corrigida": "2026-09-02",
+        "observacao": "Resultado atribuído à primeira etapa de 02/09/2026 por confirmação expressa do administrador."
+       },
+       {
+        "pos_no_blog": 5,
+        "nome_no_blog": "Robertinho",
+        "total_voltas": "218.43 (36.4)",
+        "piloto": "Robertinho",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "titulo_original": "1ª / 2ª Etapa Campeonato Brushless 5500Kv 2026 - 09/09/2026",
+        "data_original": "2026-09-09",
+        "titulo_corrigido": "1a. Etapa Campeonato Brushless 5500Kv 2026 - 02/09/2026",
+        "data_corrigida": "2026-09-02",
+        "observacao": "Resultado atribuído à primeira etapa de 02/09/2026 por confirmação expressa do administrador."
+       },
+       {
+        "pos_no_blog": 6,
+        "nome_no_blog": "Dé",
+        "total_voltas": "217.44 (36.2)",
+        "piloto": "Dé",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "titulo_original": "1ª / 2ª Etapa Campeonato Brushless 5500Kv 2026 - 09/09/2026",
+        "data_original": "2026-09-09",
+        "titulo_corrigido": "1a. Etapa Campeonato Brushless 5500Kv 2026 - 02/09/2026",
+        "data_corrigida": "2026-09-02",
+        "observacao": "Resultado atribuído à primeira etapa de 02/09/2026 por confirmação expressa do administrador."
+       },
+       {
+        "pos_no_blog": 7,
+        "nome_no_blog": "Iguatemi",
+        "total_voltas": "209.66 (35.0)",
+        "piloto": "Iguatemi",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "titulo_original": "1ª / 2ª Etapa Campeonato Brushless 5500Kv 2026 - 09/09/2026",
+        "data_original": "2026-09-09",
+        "titulo_corrigido": "1a. Etapa Campeonato Brushless 5500Kv 2026 - 02/09/2026",
+        "data_corrigida": "2026-09-02",
+        "observacao": "Resultado atribuído à primeira etapa de 02/09/2026 por confirmação expressa do administrador."
+       },
+       {
+        "pos_no_blog": 8,
+        "nome_no_blog": "Adilson",
+        "total_voltas": "205.27 (34.2)",
+        "piloto": "Adilson Miranda",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "titulo_original": "1ª / 2ª Etapa Campeonato Brushless 5500Kv 2026 - 09/09/2026",
+        "data_original": "2026-09-09",
+        "titulo_corrigido": "1a. Etapa Campeonato Brushless 5500Kv 2026 - 02/09/2026",
+        "data_corrigida": "2026-09-02",
+        "observacao": "Resultado atribuído à primeira etapa de 02/09/2026 por confirmação expressa do administrador."
+       },
+       {
+        "pos_no_blog": 9,
+        "nome_no_blog": "Boné",
+        "total_voltas": "135.00 (22.5)",
+        "piloto": "Boné",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "titulo_original": "1ª / 2ª Etapa Campeonato Brushless 5500Kv 2026 - 09/09/2026",
+        "data_original": "2026-09-09",
+        "titulo_corrigido": "1a. Etapa Campeonato Brushless 5500Kv 2026 - 02/09/2026",
+        "data_corrigida": "2026-09-02",
+        "observacao": "Resultado atribuído à primeira etapa de 02/09/2026 por confirmação expressa do administrador."
+       }
+      ]
+     }
+    },
+    "2": {
+     "url": "https://gtautomodelismo.blogspot.com/2026/09/2-etapa-gt-pro-brushless-5500kv.html",
+     "origem": "blog",
+     "registrado_em": "2026-11-18T22:19:55.988246",
+     "editado_manualmente": false,
+     "por_subdivisao": {
+      "GT1": [
+       {
+        "pos_no_blog": 1,
+        "nome_no_blog": "JP",
+        "total_voltas": "228.69 (38.1)",
+        "piloto": "João Paulo",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 1,
+        "titulo_original": "2ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 2,
+        "nome_no_blog": "Douglas",
+        "total_voltas": "228.04 (38.0)",
+        "piloto": "Douglas",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 2,
+        "titulo_original": "2ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 3,
+        "nome_no_blog": "Maicon",
+        "total_voltas": "222.28 (37.1)",
+        "piloto": "Maicon",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 3,
+        "titulo_original": "2ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 4,
+        "nome_no_blog": "Bruno",
+        "total_voltas": "221.19 (36.9)",
+        "piloto": "Bruno",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 4,
+        "titulo_original": "2ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 5,
+        "nome_no_blog": "Robertinho",
+        "total_voltas": "218.43 (36.4)",
+        "piloto": "Robertinho",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 5,
+        "titulo_original": "2ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 6,
+        "nome_no_blog": "Dé",
+        "total_voltas": "217.44 (36.2)",
+        "piloto": "Dé",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 6,
+        "titulo_original": "2ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 7,
+        "nome_no_blog": "Iguatemi",
+        "total_voltas": "209.66 (35.0)",
+        "piloto": "Iguatemi",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 7,
+        "titulo_original": "2ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 8,
+        "nome_no_blog": "Adilson",
+        "total_voltas": "205.27 (34.2)",
+        "piloto": "Adilson Miranda",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 8,
+        "titulo_original": "2ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 9,
+        "nome_no_blog": "Boné",
+        "total_voltas": "135.00 (22.5)",
+        "piloto": "Boné",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 9,
+        "titulo_original": "2ª Etapa GT PRÓ Brushless 5500KV"
+       }
+      ]
+     }
+    },
+    "3": {
+     "url": "https://gtautomodelismo.blogspot.com/2026/09/3-etapa-gt-pro-brushless-5500kv.html",
+     "origem": "blog",
+     "registrado_em": "2026-11-18T22:19:56.002536",
+     "editado_manualmente": false,
+     "por_subdivisao": {
+      "GT1": [
+       {
+        "pos_no_blog": 1,
+        "nome_no_blog": "Boné",
+        "total_voltas": "229.73 (38.3)4.4289",
+        "piloto": "Boné",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 1,
+        "titulo_original": "3ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 2,
+        "nome_no_blog": "Robertinho",
+        "total_voltas": "229.19 (38.2)4.4387",
+        "piloto": "Robertinho",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 2,
+        "titulo_original": "3ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 3,
+        "nome_no_blog": "JP",
+        "total_voltas": "227.60 (37.9)4.4138",
+        "piloto": "João Paulo",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 3,
+        "titulo_original": "3ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 4,
+        "nome_no_blog": "Douglas",
+        "total_voltas": "227.12 (37.9)4.5074",
+        "piloto": "Douglas",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 4,
+        "titulo_original": "3ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 5,
+        "nome_no_blog": "Franco",
+        "total_voltas": "223.33 (37.2)4.4475",
+        "piloto": "Franco",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 5,
+        "titulo_original": "3ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 6,
+        "nome_no_blog": "Maicon",
+        "total_voltas": "215.15 (35.9)4.3362",
+        "piloto": "Maicon",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 6,
+        "titulo_original": "3ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 7,
+        "nome_no_blog": "Iguatemi",
+        "total_voltas": "204.62 (34.1)4.6410",
+        "piloto": "Iguatemi",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 7,
+        "titulo_original": "3ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 8,
+        "nome_no_blog": "Adilson",
+        "total_voltas": "198.51 (33.1)4.6848",
+        "piloto": "Adilson Miranda",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 8,
+        "titulo_original": "3ª Etapa GT PRÓ Brushless 5500KV"
+       }
+      ]
+     }
+    },
+    "4": {
+     "url": "https://gtautomodelismo.blogspot.com/2026/09/4-etapa-gt-pro-brushless-5500kv.html",
+     "origem": "blog",
+     "registrado_em": "2026-11-18T22:19:56.019240",
+     "editado_manualmente": false,
+     "por_subdivisao": {
+      "GT1": [
+       {
+        "pos_no_blog": 1,
+        "nome_no_blog": "JP",
+        "total_voltas": "230.43 (38.4)4.4139",
+        "piloto": "João Paulo",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 1,
+        "titulo_original": "4ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 2,
+        "nome_no_blog": "Franco",
+        "total_voltas": "228.64 (38.1)4.4212",
+        "piloto": "Franco",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 2,
+        "titulo_original": "4ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 3,
+        "nome_no_blog": "Gaucho",
+        "total_voltas": "227.85 (38.0)4.3635",
+        "piloto": "Gaucho",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 3,
+        "titulo_original": "4ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 4,
+        "nome_no_blog": "Douglas",
+        "total_voltas": "224.59 (37.4)4.4655",
+        "piloto": "Douglas",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 4,
+        "titulo_original": "4ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 5,
+        "nome_no_blog": "Roberto SP",
+        "total_voltas": "221.73 (37.0)4.3767",
+        "piloto": "Roberto SP",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 5,
+        "titulo_original": "4ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 6,
+        "nome_no_blog": "Boné",
+        "total_voltas": "221.22 (36.9)4.5604",
+        "piloto": "Boné",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 6,
+        "titulo_original": "4ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 7,
+        "nome_no_blog": "Robertinho",
+        "total_voltas": "215.39 (35.9)4.5272",
+        "piloto": "Robertinho",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 7,
+        "titulo_original": "4ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 8,
+        "nome_no_blog": "Iguatemi",
+        "total_voltas": "214.80 (35.8)4.5039",
+        "piloto": "Iguatemi",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 8,
+        "titulo_original": "4ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 9,
+        "nome_no_blog": "Adilson",
+        "total_voltas": "187.81 (31.3)4.6913",
+        "piloto": "Adilson Miranda",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 9,
+        "titulo_original": "4ª Etapa GT PRÓ Brushless 5500KV"
+       }
+      ]
+     }
+    },
+    "5": {
+     "url": "https://gtautomodelismo.blogspot.com/2026/09/5-etapa-gt-pro-brushless-5500kv.html",
+     "origem": "blog",
+     "registrado_em": "2026-11-18T22:19:56.048811",
+     "editado_manualmente": false,
+     "por_subdivisao": {
+      "GT1": [
+       {
+        "pos_no_blog": 1,
+        "nome_no_blog": "Rhanan",
+        "total_voltas": "230.76 (38.5)4.3902",
+        "piloto": "Rhanan",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 1,
+        "titulo_original": "5ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 2,
+        "nome_no_blog": "JP",
+        "total_voltas": "228.24 (38.0)4.4378",
+        "piloto": "João Paulo",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 2,
+        "titulo_original": "5ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 3,
+        "nome_no_blog": "Felipe",
+        "total_voltas": "223.33 (37.2)4.5039",
+        "piloto": "Felipe Dutra",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 3,
+        "titulo_original": "5ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 4,
+        "nome_no_blog": "Robertinho",
+        "total_voltas": "217.21 (36.2)4.5205",
+        "piloto": "Robertinho",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 4,
+        "titulo_original": "5ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 5,
+        "nome_no_blog": "Douglas",
+        "total_voltas": "215.88 (36.0)4.6956",
+        "piloto": "Douglas",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 5,
+        "titulo_original": "5ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 6,
+        "nome_no_blog": "Ari",
+        "total_voltas": "210.18 (35.0)4.5966",
+        "piloto": "Ari",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 6,
+        "titulo_original": "5ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 7,
+        "nome_no_blog": "Edson",
+        "total_voltas": "199.21 (33.2)4.6919",
+        "piloto": "Edson Pedro",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 7,
+        "titulo_original": "5ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 8,
+        "nome_no_blog": "Boné",
+        "total_voltas": "196.00 (32.7)4.4991",
+        "piloto": "Boné",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 8,
+        "titulo_original": "5ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 9,
+        "nome_no_blog": "Edu Auto",
+        "total_voltas": "173.73 (29.0)5.0712",
+        "piloto": "Edu Auto",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 9,
+        "titulo_original": "5ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 10,
+        "nome_no_blog": "Maicon",
+        "total_voltas": "75.00 (12.5)4.3873",
+        "piloto": "Maicon",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 10,
+        "titulo_original": "5ª Etapa GT PRÓ Brushless 5500KV"
+       }
+      ]
+     }
+    },
+    "6": {
+     "url": "https://gtautomodelismo.blogspot.com/2026/10/6-etapa-iv-gt-pro-brushless-5500kv.html",
+     "origem": "blog",
+     "registrado_em": "2026-11-18T22:19:56.058003",
+     "editado_manualmente": false,
+     "por_subdivisao": {
+      "GT1": [
+       {
+        "pos_no_blog": 1,
+        "nome_no_blog": "Rhanan",
+        "total_voltas": "237.62",
+        "piloto": "Rhanan",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 1,
+        "titulo_original": "6ª Etapa IV GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 2,
+        "nome_no_blog": "Boné",
+        "total_voltas": "226.47",
+        "piloto": "Boné",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 2,
+        "titulo_original": "6ª Etapa IV GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 3,
+        "nome_no_blog": "Felipe",
+        "total_voltas": "224.52",
+        "piloto": "Felipe Dutra",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 3,
+        "titulo_original": "6ª Etapa IV GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 4,
+        "nome_no_blog": "Robertinho",
+        "total_voltas": "223.23",
+        "piloto": "Robertinho",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 4,
+        "titulo_original": "6ª Etapa IV GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 5,
+        "nome_no_blog": "JP",
+        "total_voltas": "223.16",
+        "piloto": "João Paulo",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 5,
+        "titulo_original": "6ª Etapa IV GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 6,
+        "nome_no_blog": "Maicon",
+        "total_voltas": "217.48",
+        "piloto": "Maicon",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 6,
+        "titulo_original": "6ª Etapa IV GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 7,
+        "nome_no_blog": "Douglas",
+        "total_voltas": "206.33",
+        "piloto": "Douglas",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 7,
+        "titulo_original": "6ª Etapa IV GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 8,
+        "nome_no_blog": "Iguatemi",
+        "total_voltas": "154.57",
+        "piloto": "Iguatemi",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 8,
+        "titulo_original": "6ª Etapa IV GT PRÓ Brushless 5500KV"
+       }
+      ]
+     }
+    },
+    "7": {
+     "url": "https://gtautomodelismo.blogspot.com/2026/10/7-etapa-gt-pro-brushless-5500kv.html",
+     "origem": "blog",
+     "registrado_em": "2026-11-18T22:19:56.073038",
+     "editado_manualmente": false,
+     "por_subdivisao": {
+      "GT1": [
+       {
+        "pos_no_blog": 1,
+        "nome_no_blog": "Rhanan",
+        "total_voltas": "240.31 (40.1)4.3298",
+        "piloto": "Rhanan",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 1,
+        "titulo_original": "7ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 2,
+        "nome_no_blog": "JP",
+        "total_voltas": "234.48 (39.1)4.3324",
+        "piloto": "João Paulo",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 2,
+        "titulo_original": "7ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 3,
+        "nome_no_blog": "Felipe",
+        "total_voltas": "225.07 (37.5)4.4345",
+        "piloto": "Felipe Dutra",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 3,
+        "titulo_original": "7ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 4,
+        "nome_no_blog": "Iguatemi",
+        "total_voltas": "223.57 (37.3)4.5125",
+        "piloto": "Iguatemi",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 4,
+        "titulo_original": "7ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 5,
+        "nome_no_blog": "Boné",
+        "total_voltas": "223.32 (37.2)4.4248",
+        "piloto": "Boné",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 5,
+        "titulo_original": "7ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 6,
+        "nome_no_blog": "Douglas",
+        "total_voltas": "221.47 (36.9)4.4593",
+        "piloto": "Douglas",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 6,
+        "titulo_original": "7ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 7,
+        "nome_no_blog": "Edu Auto",
+        "total_voltas": "190.35 (31.7)4.5685",
+        "piloto": "Edu Auto",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 7,
+        "titulo_original": "7ª Etapa GT PRÓ Brushless 5500KV"
+       },
+       {
+        "pos_no_blog": 8,
+        "nome_no_blog": "Robertinho",
+        "total_voltas": "96.00 (16.0)4.4948",
+        "piloto": "Robertinho",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 8,
+        "titulo_original": "7ª Etapa GT PRÓ Brushless 5500KV"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "nome": "V GT PRÓ Brushless 5500KV 2026",
+   "categoria": "Brushless",
+   "ranking_categoria": "brushless",
+   "regras_confirmadas": false,
+   "situacao": "em_andamento",
+   "incluir_no_ranking": false,
    "inicio": "2026-11-11",
    "etapas": 6,
    "descartes": 1,
@@ -2178,18 +3871,6 @@
      "subdivisao": "GT1",
      "tempo_de_corte": null,
      "sobem": 0,
-     "rebaixados": 3
-    },
-    {
-     "subdivisao": "GT2",
-     "tempo_de_corte": null,
-     "sobem": 3,
-     "rebaixados": 3
-    },
-    {
-     "subdivisao": "GT3",
-     "tempo_de_corte": null,
-     "sobem": 3,
      "rebaixados": 0
     }
    ],
@@ -2200,7 +3881,7 @@
       "data": "2026-11-11",
       "ordem_de_chegada": [
        "Rhanan",
-       "JP",
+       "João Paulo",
        "Robertinho",
        "Felipe Dutra",
        "Douglas",
@@ -2214,65 +3895,135 @@
     ]
    },
    "fontes_blog": {
-    "1": "https://gtautomodelismo.blogspot.com/2026/11/1-etapa-gt-pro-brushless-5500kv.html?m=1"
+    "1": "https://gtautomodelismo.blogspot.com/2026/11/1-etapa-gt-pro-brushless-5500kv.html"
    },
    "auditoria": {
     "1": {
-     "url": "https://gtautomodelismo.blogspot.com/2026/11/1-etapa-gt-pro-brushless-5500kv.html?m=1",
+     "url": "https://gtautomodelismo.blogspot.com/2026/11/1-etapa-gt-pro-brushless-5500kv.html",
      "origem": "blog",
-     "registrado_em": "2026-11-13T18:36:29.598932",
+     "registrado_em": "2026-11-18T22:19:56.103052",
      "editado_manualmente": false,
      "por_subdivisao": {
       "GT1": [
        {
         "pos_no_blog": 1,
         "nome_no_blog": "Rhanan",
-        "piloto": "Rhanan"
+        "total_voltas": "236.33 (39.4)",
+        "piloto": "Rhanan",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 1,
+        "titulo_original": "1ª Etapa GT PRÓ Brushless 5500KV"
        },
        {
         "pos_no_blog": 2,
         "nome_no_blog": "JP",
-        "piloto": "JP"
+        "total_voltas": "232.67 (38.8)",
+        "piloto": "João Paulo",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 2,
+        "titulo_original": "1ª Etapa GT PRÓ Brushless 5500KV"
        },
        {
         "pos_no_blog": 3,
         "nome_no_blog": "Robertinho",
-        "piloto": "Robertinho"
+        "total_voltas": "228.35 (38.1)",
+        "piloto": "Robertinho",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 3,
+        "titulo_original": "1ª Etapa GT PRÓ Brushless 5500KV"
        },
        {
         "pos_no_blog": 4,
         "nome_no_blog": "Felipe",
-        "piloto": "Felipe Dutra"
+        "total_voltas": "223.80 (37.3)",
+        "piloto": "Felipe Dutra",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 4,
+        "titulo_original": "1ª Etapa GT PRÓ Brushless 5500KV"
        },
        {
         "pos_no_blog": 5,
         "nome_no_blog": "Douglas",
-        "piloto": "Douglas"
+        "total_voltas": "221.59 (36.9)",
+        "piloto": "Douglas",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 5,
+        "titulo_original": "1ª Etapa GT PRÓ Brushless 5500KV"
        },
        {
         "pos_no_blog": 6,
         "nome_no_blog": "Iguatemi",
-        "piloto": "Iguatemi"
+        "total_voltas": "219.44 (36.6)",
+        "piloto": "Iguatemi",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 6,
+        "titulo_original": "1ª Etapa GT PRÓ Brushless 5500KV"
        },
        {
         "pos_no_blog": 7,
         "nome_no_blog": "Ari",
-        "piloto": "Ari"
+        "total_voltas": "214.37 (35.7)",
+        "piloto": "Ari",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 7,
+        "titulo_original": "1ª Etapa GT PRÓ Brushless 5500KV"
        },
        {
         "pos_no_blog": 8,
         "nome_no_blog": "Tony",
-        "piloto": "Tony"
+        "total_voltas": "212.42 (35.4)",
+        "piloto": "Tony",
+        "reconhecido": true,
+        "metodo": "exato",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 8,
+        "titulo_original": "1ª Etapa GT PRÓ Brushless 5500KV"
        },
        {
         "pos_no_blog": 9,
         "nome_no_blog": "Adilson",
-        "piloto": "Adilson Miranda"
+        "total_voltas": "209.55 (34.9)",
+        "piloto": "Adilson Miranda",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 9,
+        "titulo_original": "1ª Etapa GT PRÓ Brushless 5500KV"
        },
        {
         "pos_no_blog": 10,
         "nome_no_blog": "Rafael",
-        "piloto": "Rafael Lopes"
+        "total_voltas": "206.32 (34.4)",
+        "piloto": "Rafael Lopes",
+        "reconhecido": true,
+        "metodo": "apelido",
+        "aviso": null,
+        "subdivisao_original": "GT1",
+        "pos_geral_importada": 10,
+        "titulo_original": "1ª Etapa GT PRÓ Brushless 5500KV"
        }
       ]
      }
