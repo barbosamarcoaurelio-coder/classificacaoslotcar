@@ -51,3 +51,9 @@ Site/PWA mobile-first (uso principal no iPhone/Safari) para registrar resultados
 3. Não quebrar a importação do blog, a auditoria nem a exportação de imagem; rodar os testes antes do commit.
 4. Commit com o e-mail noreply do GitHub, push para origin main (o deploy sai sozinho).
 5. Nunca colocar chaves ou senhas no código.
+
+## Modelo (LLM) recomendado
+- Sonnet (padrão): executar o que já está definido (telas, ajustes, textos, pequenas correções).
+- Opus: planejar, arquitetura, bugs difíceis, banco de dados, sincronização e segurança.
+- Fable: só de vez em quando, para o que o Opus não resolver ou para revisão geral antes de publicar nas lojas.
+- Antes de começar uma tarefa, se o modelo ativo não for o mais adequado, avisar o dono qual usar.
