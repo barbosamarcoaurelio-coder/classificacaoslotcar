@@ -88,6 +88,20 @@ Situação e inclusão são preservadas em backups e edições antigas da API.
 Cadastros e backups antigos começam **Em andamento**, sem presumir o encerramento,
 e mantêm a inclusão no ranking; históricos com regras pendentes continuam fora.
 
+### Importação Brushless — agosto a novembro de 2026
+
+A carga inicial inclui os resultados publicados de **01/08 a 18/11/2026**:
+Copas dos Campeões 5500KV e 9000KV, IV e V GT PRÓ Brushless 5500KV.
+Todos usam somente **GT1**, sem corte, acesso ou rebaixamento, com regras
+pendentes e **inclusão no ranking desativada** até validação administrativa.
+Nas Copas, as finais seguem a ordem dos grupos originais GT1, GT2 e GT3,
+reunidos em GT1; semifinais, duplicatas, treinos e warm-ups não pontuam.
+A primeira etapa do IV usa os resultados do post “1ª / 2ª Etapa”,
+atribuídos a **02/09/2026** por confirmação administrativa, apesar do título
+e da data originais da fonte. A correção está registrada na auditoria.
+O regulamento permanece provisório: IV com 7 etapas e nenhum descarte;
+V com 6 etapas e 1 descarte; ambos com última etapa em dobro.
+
 ## Ranking de Pilotos · Copa dos Campeões
 
 Na aba **Ranking**, escolha **Fórmula 1**, **Magneto** ou **Brushless**. O botão
