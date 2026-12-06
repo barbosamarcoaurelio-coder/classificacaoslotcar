@@ -544,6 +544,60 @@ def save_stage_results(req: SaveStageResultsRequest, admin: dict = Depends(requi
     conn.close()
     return {"ok": True, "etapa": req.etapa}
 
+class DeleteStageResultRequest(BaseModel):
+    championship_id: int
+    etapa: int
+    subdivisao: str
+    resultado_conferido: List[str]
+
+@app.post("/api/stages/delete-result")
+def delete_stage_result(req: DeleteStageResultRequest, admin: dict = Depends(require_admin)):
+    conn = get_db()
+    c = conn.cursor()
+    if not is_postgres():
+        c.execute("BEGIN IMMEDIATE")
+    c.execute("SELECT * FROM championships WHERE id = ?" + (" FOR UPDATE" if is_postgres() else ""), (req.championship_id,))
+    camp = c.fetchone()
+    if not camp:
+        conn.close()
+        raise HTTPException(status_code=404, detail="Campeonato não encontrado.")
+    resultados = json.loads(camp["resultados"])
+    auditoria = json.loads(camp["auditoria"])
+    atual = next((r for r in resultados.get(req.subdivisao, []) if r["etapa"] == req.etapa), None)
+    if not atual:
+        conn.close()
+        raise HTTPException(status_code=404, detail="Não há resultado gravado nesta etapa e subdivisão.")
+    if atual["ordem_de_chegada"] != req.resultado_conferido:
+        conn.close()
+        raise HTTPException(status_code=409, detail="O resultado mudou desde a abertura. Atualize a página e confira novamente.")
+    # Preserva a origem dos resultados que continuam na etapa antes de mudar a auditoria
+    for sub, items in resultados.items():
+        for item in items:
+            if item["etapa"] == req.etapa and "origem" not in item:
+                item["origem"] = "manual" if is_manual_result(item, sub, req.etapa, resultados, auditoria) else "blog"
+    resultados[req.subdivisao] = [r for r in resultados[req.subdivisao] if r["etapa"] != req.etapa]
+    anterior = auditoria.get(str(req.etapa))
+    historico = list(anterior.get("historico", [])) if anterior else []
+    if anterior:
+        historico.append({k: v for k, v in anterior.items() if k != "historico"})
+    auditoria[str(req.etapa)] = {
+        "url": "",
+        "origem": "exclusao",
+        "registrado_em": datetime.now(timezone.utc).isoformat(),
+        "usuario": admin.get("email", ""),
+        "subdivisao_excluida": req.subdivisao,
+        "ordem_de_chegada_excluida": atual["ordem_de_chegada"],
+        "historico": historico,
+    }
+    c.execute("UPDATE championships SET resultados = ?, auditoria = ? WHERE id = ?", (
+        json.dumps(resultados, ensure_ascii=False),
+        json.dumps(auditoria, ensure_ascii=False),
+        req.championship_id,
+    ))
+    conn.commit()
+    conn.close()
+    return {"ok": True}
+
 # Auditoria da Etapa
 @app.get("/api/stages/audit/{championship_id}/{etapa}")
 def get_stage_audit(championship_id: int, etapa: int):

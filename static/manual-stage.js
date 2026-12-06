@@ -51,12 +51,58 @@ function openManualStage() {
   ["manualStage", "manualSub", "manualDate"].forEach(id => { document.getElementById(id).disabled = false; });
   manualStage.stage = stages.value;
   manualStage.sub = subs.value;
+  loadExistingManual();
   renderManual();
   openModal("modalManualStage");
 }
 
+function manualExistingResult() {
+  return (manualCamp().resultados[manualStage.sub] || []).find(r => r.etapa === Number(manualStage.stage));
+}
+
+function loadExistingManual() {
+  const existing = manualExistingResult();
+  document.getElementById("manualExisting").classList.toggle("hidden", !existing);
+  manualStage.loaded = existing ? [...existing.ordem_de_chegada] : [];
+  if (!existing) return;
+  manualStage.order = [...existing.ordem_de_chegada];
+  manualStage.extra = [...existing.ordem_de_chegada];
+  if (existing.data) document.getElementById("manualDate").value = existing.data;
+}
+
+async function deleteManual() {
+  const camp = manualCamp();
+  const etapa = Number(manualStage.stage);
+  const sub = manualStage.sub;
+  const existing = manualExistingResult();
+  if (!existing) return;
+  if (!confirm(`Apagar o resultado de ${sub} na etapa ${etapa} (${existing.ordem_de_chegada.length} pilotos)? A exclusão fica registrada na auditoria.`)) return;
+  const button = document.getElementById("manualDelete");
+  button.disabled = true;
+  try {
+    const response = await fetch("/api/stages/delete-result", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ championship_id: camp.id, etapa, subdivisao: sub, resultado_conferido: existing.ordem_de_chegada })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || "Não foi possível apagar.");
+    state.selectedSubdiv = sub;
+    state.isSimulating = false;
+    closeModal("modalManualStage");
+    await loadInitialData();
+    alert(`Resultado de ${sub} na etapa ${etapa} apagado.`);
+  } catch (error) {
+    const target = document.getElementById("manualError");
+    target.textContent = error.message;
+    target.classList.remove("hidden");
+  } finally {
+    button.disabled = false;
+  }
+}
+
 function changeManualSelection(event) {
-  if (manualStage.order.length && !confirm("Alterar a etapa ou subdivisão limpará a ordem de chegada. Continuar?")) {
+  const changed = manualStage.order.length && manualStage.order.join("|") !== (manualStage.loaded || []).join("|");
+  if (changed && !confirm("Alterar a etapa ou subdivisão limpará a ordem de chegada. Continuar?")) {
     event.target.value = event.target.id === "manualStage" ? manualStage.stage : manualStage.sub;
     return;
   }
@@ -68,6 +114,7 @@ function changeManualSelection(event) {
   if (event.target.id === "manualStage") {
     document.getElementById("manualDate").value = manualCamp().datas_das_etapas[Number(manualStage.stage) - 1] || "";
   }
+  loadExistingManual();
   renderManual();
 }
 
@@ -298,6 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("manualEntry").classList.remove("hidden");
   });
   document.getElementById("manualSave").addEventListener("click", saveManual);
+  document.getElementById("manualDelete").addEventListener("click", deleteManual);
   document.getElementById("wizardSubdivisionsContainer").addEventListener("change", event => {
     if (event.target.classList.contains("wizard-pilot-select")) renderBlogManualComparison();
   });

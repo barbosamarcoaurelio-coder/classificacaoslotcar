@@ -324,6 +324,10 @@
           <div class="form-group col-half"><label for="manualDate">Data da corrida</label><input id="manualDate" type="date" class="form-control"></div>
         </div>
         <p id="manualStatus" role="status"></p>
+        <div id="manualExisting" class="card-option hidden">
+          <p><strong>Esta etapa já tem resultado gravado nesta subdivisão.</strong> A ordem abaixo foi carregada para edição: ajuste com ↑ ↓ ✕ e toque em "Conferir e gravar" para corrigir.</p>
+          <button id="manualDelete" class="btn btn-outline manual-button">Apagar resultado desta etapa/subdivisão</button>
+        </div>
         <div id="manualEntry">
           <h4>Pilotos da subdivisão</h4>
           <p class="text-muted">Toque na ordem de chegada. Os demais serão considerados ausentes.</p>
@@ -626,8 +630,8 @@
 
   <script src="/static/html2canvas-1.4.1.min.js"></script>
   <script src="/static/classification-export.js?v=1"></script>
-  <script src="/static/app.js?v=13"></script>
-  <script src="/static/manual-stage.js?v=1"></script>
+  <script src="/static/app.js?v=14"></script>
+  <script src="/static/manual-stage.js?v=2"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {

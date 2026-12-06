@@ -93,6 +93,23 @@ class ManualStageTests(unittest.TestCase):
         camp = next(c for c in self.client.get("/api/data").json()["championships"] if c["id"] == self.camp_id)
         self.assertEqual(camp["resultados"]["GT3"][0]["origem"], "blog")
 
+    def test_delete_result_removes_only_one_division_and_keeps_audit(self):
+        self.save(2, "GT1", ["A", "B"]).raise_for_status()
+        self.save(2, "GT2", ["C"]).raise_for_status()
+        delete = lambda ordem: self.client.post("/api/stages/delete-result", json={
+            "championship_id": self.camp_id, "etapa": 2, "subdivisao": "GT1", "resultado_conferido": ordem,
+        })
+        self.assertEqual(delete(["B", "A"]).status_code, 409)
+        delete(["A", "B"]).raise_for_status()
+        self.assertEqual(delete(["A", "B"]).status_code, 404)
+        camp = next(c for c in self.client.get("/api/data").json()["championships"] if c["id"] == self.camp_id)
+        self.assertFalse(any(r["etapa"] == 2 for r in camp["resultados"]["GT1"]))
+        self.assertEqual(camp["resultados"]["GT2"][0]["ordem_de_chegada"], ["C"])
+        audit = self.client.get(f"/api/stages/audit/{self.camp_id}/2").json()
+        self.assertEqual(audit["origem"], "exclusao")
+        self.assertEqual(audit["ordem_de_chegada_excluida"], ["A", "B"])
+        self.assertEqual(len(audit["historico"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

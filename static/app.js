@@ -1095,7 +1095,7 @@ async function openAuditModal(championshipId, etapa) {
       ${audit.url ? `<p style="font-size:12px;margin:8px 0;"><strong>Link do Blog:</strong> <a href="${audit.url}" target="_blank" rel="noopener" style="color:var(--flag-yellow);">${audit.url}</a></p>` : ''}
       ${subsAuditHtml || '<p class="text-muted">Sem detalhes de pilotos registrados para esta etapa.</p>'}
     `;
-    if (audit.historico || audit.ordem_de_chegada) {
+    if (audit.historico || audit.ordem_de_chegada || audit.subdivisao_excluida) {
       content.replaceChildren();
       [...(audit.historico || []), audit].reverse().forEach(entry => {
         const card = document.createElement("div");
@@ -1103,6 +1103,11 @@ async function openAuditModal(championshipId, etapa) {
         const heading = document.createElement("h4");
         heading.textContent = `${entry.origem || "Origem não informada"} · ${entry.registrado_em || "Data não informada"} · ${entry.usuario || "Usuário não informado"}`;
         card.appendChild(heading);
+        if (entry.subdivisao_excluida) {
+          const line = document.createElement("p");
+          line.textContent = `Resultado apagado de ${entry.subdivisao_excluida}: ${(entry.ordem_de_chegada_excluida || []).map((name, i) => `${i + 1}º ${name}`).join(" · ")}`;
+          card.appendChild(line);
+        }
         const details = entry.ordem_de_chegada || {};
         Object.entries(details).forEach(([sub, names]) => {
           const line = document.createElement("p");
