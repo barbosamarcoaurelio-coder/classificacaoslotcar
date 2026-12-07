@@ -19,6 +19,7 @@ Site/PWA mobile-first (uso principal no iPhone/Safari) para registrar resultados
 - Classificação com e sem descarte; desempate pelo total sem descarte
 - Quantos sobem e descem por subdivisão ficam no cadastro do campeonato (ex.: 3 primeiros sobem, 3 últimos descem)
 - Campeonatos 2026: Gran Turismo Magneto (8 etapas, 2 descartes, quintas, cortes GT1 5,9s / GT2 6,1s / GT3 6,2s, última etapa 03/12); V Fórmula Magneto (6 etapas, 1 descarte, termina 15/12); Brushless (IV e V GT PRÓ, Copas dos Campeões) com regras provisórias, ver README
+- Magneto Livre Playoff 2026/27 (extraoficial, fora do ranking): categoria única "Magneto Livre" (GT1), 4 classificatórias (10/12, 17/12, 07/01, 14/01), sem descarte e sem dobro, corte 6,2s; 6 primeiros direto às semis; repescagem, semifinal (corte 6,0s) e final em 21/01/2027 fora do sistema. Criado pela migração única em app/db.py (apply_data_migrations)
 
 ## Importação Brushless
 - A carga inicial cobre resultados publicados de 01/08/2026 a 18/11/2026: Copas dos Campeões 5500KV e 9000KV, IV GT PRÓ Brushless 5500KV e V GT PRÓ Brushless 5500KV.

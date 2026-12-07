@@ -214,8 +214,77 @@ def init_db(admin_email: str = "alegt@gtracing.com.br", admin_password: str = "g
     c.execute("SELECT COUNT(*) as count FROM categories")
     if c.fetchone()["count"] == 0 and os.path.exists(SEED_FILE):
         seed_data(SEED_FILE, conn)
-        
+
+    apply_data_migrations(conn)
     conn.close()
+
+MAGNETO_LIVRE_PLAYOFF = {
+    "nome": "Magneto Livre Playoff 2026/27",
+    "categoria": "Magneto Livre",
+    "inicio": "2026-12-10",
+    "etapas": 4,
+    "descartes": 0,
+    "periodicidade": "semanal",
+    "ultima_etapa_em_dobro": False,
+    "tabela_pontuacao": "Padrão GT Racing",
+    # Classificatórias: 10/12, 17/12, 07/01 e 14/01. Repescagem, semifinais e final em 21/01/2027.
+    "datas_das_etapas": ["2026-12-10", "2026-12-17", "2027-01-07", "2027-01-14"],
+    # Categoria única (sem GT1/GT2/GT3). Os 6 primeiros vão direto às semifinais.
+    "subdivisoes": [{"subdivisao": "GT1", "tempo_de_corte": "6,2s", "sobem": 6, "rebaixados": 0}],
+    "ranking_categoria": "magneto",
+    "regras_confirmadas": True,
+    "situacao": "em_andamento",
+    # Extraoficial: não afeta classificação para os campeonatos oficiais.
+    "incluir_no_ranking": False,
+}
+
+def apply_data_migrations(conn):
+    """Cargas de dados que rodam uma única vez, inclusive no banco de produção."""
+    c = conn.cursor()
+    c.execute("CREATE TABLE IF NOT EXISTS data_migrations (nome TEXT PRIMARY KEY, aplicada_em TEXT NOT NULL)")
+    conn.commit()
+
+    nome_migracao = "2026-12-magneto-livre-playoff"
+    c.execute("SELECT nome FROM data_migrations WHERE nome = ?", (nome_migracao,))
+    if c.fetchone():
+        return
+
+    camp = MAGNETO_LIVRE_PLAYOFF
+    c.execute("SELECT id FROM categories WHERE nome = ?", (camp["categoria"],))
+    if not c.fetchone():
+        c.execute("INSERT INTO categories (nome, subdivisoes) VALUES (?, ?)", (camp["categoria"], json.dumps(["GT1"])))
+
+    c.execute("SELECT id FROM championships WHERE nome = ?", (camp["nome"],))
+    if not c.fetchone():
+        c.execute("""
+            INSERT INTO championships (
+                nome, categoria, inicio, etapas, descartes, periodicidade,
+                ultima_etapa_em_dobro, tabela_pontuacao, datas_das_etapas,
+                subdivisoes, resultados, fontes_blog, auditoria, ranking_categoria, regras_confirmadas,
+                situacao, incluir_no_ranking
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            camp["nome"], camp["categoria"], camp["inicio"], camp["etapas"], camp["descartes"],
+            camp["periodicidade"], 1 if camp["ultima_etapa_em_dobro"] else 0, camp["tabela_pontuacao"],
+            json.dumps(camp["datas_das_etapas"]), json.dumps(camp["subdivisoes"], ensure_ascii=False),
+            "{}", "{}", "{}", camp["ranking_categoria"], 1 if camp["regras_confirmadas"] else 0,
+            camp["situacao"], 1 if camp["incluir_no_ranking"] else 0,
+        ))
+
+    # Pilotos dos campeonatos magneto já aparecem no lançamento manual do playoff.
+    c.execute("SELECT id, provas FROM pilots")
+    for row in c.fetchall():
+        provas = json.loads(row["provas"])
+        magneto = any(p.get("categoria") in ("Gran Turismo", "Fórmula Magneto") for p in provas)
+        if magneto and not any(p.get("categoria") == camp["categoria"] for p in provas):
+            provas.append({"categoria": camp["categoria"], "subdivisao": "GT1"})
+            c.execute("UPDATE pilots SET provas = ? WHERE id = ?", (json.dumps(provas, ensure_ascii=False), row["id"]))
+
+    sql = "INSERT INTO data_migrations (nome, aplicada_em) VALUES (?, ?)"
+    if is_postgres():
+        sql += " RETURNING nome"  # a tabela não tem coluna id
+    c.execute(sql, (nome_migracao, datetime.now().isoformat()))
+    conn.commit()
 
 def seed_data(filepath: str, conn: Optional[Any] = None):
     should_close = False
