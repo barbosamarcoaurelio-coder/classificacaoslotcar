@@ -1,5 +1,7 @@
+import asyncio
 import re
 import unicodedata
+from urllib.parse import urlparse
 import httpx
 from bs4 import BeautifulSoup
 from datetime import datetime, timezone
@@ -148,11 +150,45 @@ async def fetch_blog_html(url: str) -> str:
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     }
-    async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
-        resp = await client.get(url, headers=headers)
-        if resp.status_code != 200:
-            raise Exception(f"Erro HTTP {resp.status_code} ao buscar link do blog.")
-        return resp.text
+    parsed = urlparse(url)
+    is_blog_post = parsed.netloc == "gtautomodelismo.blogspot.com" and parsed.path.endswith(".html")
+    # O Blogger costuma devolver 429 (excesso de pedidos) para IPs de servidores
+    # como o da Render. Tenta a página, a versão mobile e o feed oficial, com pausas.
+    attempts = [url]
+    if is_blog_post:
+        attempts += [f"{parsed.scheme}://{parsed.netloc}{parsed.path}?m=1", "feed"]
+    last_status = None
+    async with httpx.AsyncClient(timeout=20.0, follow_redirects=True) as client:
+        for round_ in range(3):
+            for target in attempts:
+                try:
+                    if target == "feed":
+                        resp = await client.get(
+                            BLOG_FEED_URL,
+                            params={"alt": "json", "path": parsed.path},
+                            headers=headers,
+                        )
+                        if resp.status_code == 200:
+                            entries = resp.json().get("feed", {}).get("entry", [])
+                            if entries:
+                                title = entries[0]["title"]["$t"]
+                                body = entries[0].get("content", {}).get("$t", "")
+                                return f"<html><head><title>{title}</title></head><body>{body}</body></html>"
+                    else:
+                        resp = await client.get(target, headers=headers)
+                        if resp.status_code == 200:
+                            return resp.text
+                    last_status = resp.status_code
+                except httpx.HTTPError:
+                    last_status = "falha de conexão"
+            if round_ < 2:
+                await asyncio.sleep(2 * (round_ + 1))
+    if last_status == 429:
+        raise Exception(
+            "O blog bloqueou temporariamente o pedido (HTTP 429, excesso de acessos). "
+            "Aguarde alguns minutos e tente de novo"
+        )
+    raise Exception(f"Erro HTTP {last_status} ao buscar link do blog.")
 
 def parse_blog_content(
     html_or_text: str,
