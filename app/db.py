@@ -227,10 +227,13 @@ MAGNETO_LIVRE_PLAYOFF = {
     "periodicidade": "semanal",
     "ultima_etapa_em_dobro": False,
     "tabela_pontuacao": "Padrão GT Racing",
-    # Classificatórias: 10/12, 17/12, 07/01 e 14/01. Repescagem, semifinais e final em 21/01/2027.
+    # Corridas: 10/12/2026, 17/12/2026, 07/01/2027 e 14/01/2027. Grande final em 21/01/2027 (fora do sistema).
     "datas_das_etapas": ["2026-12-10", "2026-12-17", "2027-01-07", "2027-01-14"],
-    # Categoria única (sem GT1/GT2/GT3). Os 6 primeiros vão direto às semifinais.
-    "subdivisoes": [{"subdivisao": "GT1", "tempo_de_corte": "6,2s", "sobem": 6, "rebaixados": 0}],
+    # GT1 (corte 6,0s) e GT2 (corte 6,2s). Os 6 primeiros de cada vão para a final.
+    "subdivisoes": [
+        {"subdivisao": "GT1", "tempo_de_corte": "6,0s", "sobem": 6, "rebaixados": 0},
+        {"subdivisao": "GT2", "tempo_de_corte": "6,2s", "sobem": 6, "rebaixados": 0},
+    ],
     "ranking_categoria": "magneto",
     "regras_confirmadas": True,
     "situacao": "em_andamento",
@@ -238,21 +241,75 @@ MAGNETO_LIVRE_PLAYOFF = {
     "incluir_no_ranking": False,
 }
 
+def _migration_done(c, nome: str) -> bool:
+    c.execute("SELECT nome FROM data_migrations WHERE nome = ?", (nome,))
+    return bool(c.fetchone())
+
+def _mark_migration(c, nome: str):
+    sql = "INSERT INTO data_migrations (nome, aplicada_em) VALUES (?, ?)"
+    if is_postgres():
+        sql += " RETURNING nome"  # a tabela não tem coluna id
+    c.execute(sql, (nome, datetime.now().isoformat()))
+
 def apply_data_migrations(conn):
     """Cargas de dados que rodam uma única vez, inclusive no banco de produção."""
     c = conn.cursor()
     c.execute("CREATE TABLE IF NOT EXISTS data_migrations (nome TEXT PRIMARY KEY, aplicada_em TEXT NOT NULL)")
     conn.commit()
 
+    _migrate_create_playoff(conn)
+    _migrate_playoff_gt1_gt2(conn)
+
+def _playoff_subdivision_for(provas: List[Dict[str, Any]]) -> Optional[str]:
+    """GT1 do Gran Turismo (ou da Fórmula, se não corre o GT) vai para GT1; os demais para GT2."""
+    for categoria in ("Gran Turismo", "Fórmula Magneto"):
+        prova = next((p for p in provas if p.get("categoria") == categoria), None)
+        if prova:
+            return "GT1" if prova.get("subdivisao") == "GT1" else "GT2"
+    return None
+
+def _migrate_playoff_gt1_gt2(conn):
+    """Playoff passa de categoria única para GT1 (corte 6,0s) e GT2 (corte 6,2s)."""
+    c = conn.cursor()
+    nome_migracao = "2026-12-magneto-livre-playoff-gt1-gt2"
+    if _migration_done(c, nome_migracao):
+        return
+
+    camp = MAGNETO_LIVRE_PLAYOFF
+    c.execute("UPDATE categories SET subdivisoes = ? WHERE nome = ?", (json.dumps(["GT1", "GT2"]), camp["categoria"]))
+    c.execute(
+        "UPDATE championships SET subdivisoes = ?, datas_das_etapas = ?, inicio = ? WHERE nome = ?",
+        (
+            json.dumps(camp["subdivisoes"], ensure_ascii=False),
+            json.dumps(camp["datas_das_etapas"]),
+            camp["inicio"],
+            camp["nome"],
+        ),
+    )
+
+    # Cada piloto do playoff vai para GT1 ou GT2 conforme a subdivisão que já tem nos campeonatos magneto.
+    c.execute("SELECT id, provas FROM pilots")
+    for row in c.fetchall():
+        provas = json.loads(row["provas"])
+        prova = next((p for p in provas if p.get("categoria") == camp["categoria"]), None)
+        nova = _playoff_subdivision_for(provas)
+        if prova and nova and prova.get("subdivisao") != nova:
+            prova["subdivisao"] = nova
+            c.execute("UPDATE pilots SET provas = ? WHERE id = ?", (json.dumps(provas, ensure_ascii=False), row["id"]))
+
+    _mark_migration(c, nome_migracao)
+    conn.commit()
+
+def _migrate_create_playoff(conn):
+    c = conn.cursor()
     nome_migracao = "2026-12-magneto-livre-playoff"
-    c.execute("SELECT nome FROM data_migrations WHERE nome = ?", (nome_migracao,))
-    if c.fetchone():
+    if _migration_done(c, nome_migracao):
         return
 
     camp = MAGNETO_LIVRE_PLAYOFF
     c.execute("SELECT id FROM categories WHERE nome = ?", (camp["categoria"],))
     if not c.fetchone():
-        c.execute("INSERT INTO categories (nome, subdivisoes) VALUES (?, ?)", (camp["categoria"], json.dumps(["GT1"])))
+        c.execute("INSERT INTO categories (nome, subdivisoes) VALUES (?, ?)", (camp["categoria"], json.dumps(["GT1", "GT2"])))
 
     c.execute("SELECT id FROM championships WHERE nome = ?", (camp["nome"],))
     if not c.fetchone():
@@ -277,13 +334,10 @@ def apply_data_migrations(conn):
         provas = json.loads(row["provas"])
         magneto = any(p.get("categoria") in ("Gran Turismo", "Fórmula Magneto") for p in provas)
         if magneto and not any(p.get("categoria") == camp["categoria"] for p in provas):
-            provas.append({"categoria": camp["categoria"], "subdivisao": "GT1"})
+            provas.append({"categoria": camp["categoria"], "subdivisao": _playoff_subdivision_for(provas)})
             c.execute("UPDATE pilots SET provas = ? WHERE id = ?", (json.dumps(provas, ensure_ascii=False), row["id"]))
 
-    sql = "INSERT INTO data_migrations (nome, aplicada_em) VALUES (?, ?)"
-    if is_postgres():
-        sql += " RETURNING nome"  # a tabela não tem coluna id
-    c.execute(sql, (nome_migracao, datetime.now().isoformat()))
+    _mark_migration(c, nome_migracao)
     conn.commit()
 
 def seed_data(filepath: str, conn: Optional[Any] = None):
