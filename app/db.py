@@ -222,13 +222,13 @@ MAGNETO_LIVRE_PLAYOFF = {
     "nome": "Magneto Livre Playoff 2026/27",
     "categoria": "Magneto Livre",
     "inicio": "2026-12-10",
-    "etapas": 4,
+    "etapas": 5,
     "descartes": 0,
     "periodicidade": "semanal",
     "ultima_etapa_em_dobro": False,
     "tabela_pontuacao": "Padrão GT Racing",
-    # Corridas: 10/12/2026, 17/12/2026, 07/01/2027 e 14/01/2027. Grande final em 21/01/2027 (fora do sistema).
-    "datas_das_etapas": ["2026-12-10", "2026-12-17", "2027-01-07", "2027-01-14"],
+    # Corridas: 10/12/2026, 17/12/2026, 07/01/2027 e 14/01/2027; grande final (5ª etapa) em 21/01/2027.
+    "datas_das_etapas": ["2026-12-10", "2026-12-17", "2027-01-07", "2027-01-14", "2027-01-21"],
     # GT1 (corte 6,0s) e GT2 (corte 6,2s). Os 6 primeiros de cada vão para a final.
     "subdivisoes": [
         {"subdivisao": "GT1", "tempo_de_corte": "6,0s", "sobem": 6, "rebaixados": 0},
@@ -259,6 +259,21 @@ def apply_data_migrations(conn):
 
     _migrate_create_playoff(conn)
     _migrate_playoff_gt1_gt2(conn)
+    _migrate_playoff_final_stage(conn)
+
+def _migrate_playoff_final_stage(conn):
+    """A grande final de 21/01/2027 vira a 5ª etapa do playoff e soma pontos."""
+    c = conn.cursor()
+    nome_migracao = "2027-01-magneto-livre-playoff-final"
+    if _migration_done(c, nome_migracao):
+        return
+    camp = MAGNETO_LIVRE_PLAYOFF
+    c.execute(
+        "UPDATE championships SET etapas = ?, datas_das_etapas = ? WHERE nome = ?",
+        (camp["etapas"], json.dumps(camp["datas_das_etapas"]), camp["nome"]),
+    )
+    _mark_migration(c, nome_migracao)
+    conn.commit()
 
 def _playoff_subdivision_for(provas: List[Dict[str, Any]]) -> Optional[str]:
     """GT1 do Gran Turismo (ou da Fórmula, se não corre o GT) vai para GT1; os demais para GT2."""
