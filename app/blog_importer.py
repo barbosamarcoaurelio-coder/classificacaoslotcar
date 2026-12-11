@@ -221,6 +221,7 @@ def parse_blog_content(
     tables = soup.find_all("table")
     subdivisoes_encontradas: Dict[str, List[Dict[str, Any]]] = {}
     dates = set()
+    datas_por_sub: Dict[str, str] = {}
     warnings = []
     
     for t in tables:
@@ -228,9 +229,11 @@ def parse_blog_content(
         if "Resultados" not in txt or "Piloto" not in txt:
             continue
         race_date = re.search(r"\b(\d{2}/\d{2}/\d{4})\b", txt.split("Resultados", 1)[0])
+        table_date = None
         if race_date:
-            dates.add(datetime.strptime(race_date[1], "%d/%m/%Y").date().isoformat())
-            
+            table_date = datetime.strptime(race_date[1], "%d/%m/%Y").date().isoformat()
+            dates.add(table_date)
+
         sub_match = re.search(r"\b(GT[123])\b", txt, re.IGNORECASE)
         if not sub_match:
             prev = t.find_previous(["h1", "h2", "h3", "h4", "p", "div", "b"])
@@ -276,7 +279,9 @@ def parse_blog_content(
                 ]:
                     raise ValueError(f"O post contém resultados diferentes para {sub_nome}. Escolha uma publicação com apenas a fase desejada.")
             subdivisoes_encontradas[sub_nome] = linhas_pilotos
-            
+            if table_date:
+                datas_por_sub[sub_nome] = table_date
+
     # Se nenhuma tabela HTML foi encontrada (ex.: usuário colou texto puro)
     if not subdivisoes_encontradas:
         subdivisoes_encontradas = parse_plain_text_results(
@@ -286,13 +291,23 @@ def parse_blog_content(
             pilotos_por_sub
         )
         
-    if len(dates) > 1:
-        raise ValueError("O post contém mais de uma data de corrida. Confira a fonte antes de importar.")
+    # Uma mesma etapa pode ter sido corrida em dias diferentes por subdivisão
+    # (ex.: GT1 em 07/12 e GT2 em 10/12). Nesse caso não escolhemos a data:
+    # a tela pede que o administrador confirme a data oficial da etapa.
+    confirmar_data = len(dates) > 1
+    if confirmar_data:
+        detalhe = ", ".join(
+            f"{sub} {datetime.fromisoformat(d).strftime('%d/%m/%Y')}" for sub, d in sorted(datas_por_sub.items())
+        ) or ", ".join(datetime.fromisoformat(d).strftime('%d/%m/%Y') for d in sorted(dates))
+        warnings.append(f"O post tem datas diferentes por subdivisão ({detalhe}). Confirme a data da etapa antes de salvar.")
     if not dates:
         warnings.append("Data da corrida não identificada no post. Volte e confira a data antes de salvar.")
     return {
         "titulo": title,
-        "data_etapa": next(iter(dates), None),
+        "data_etapa": next(iter(dates)) if len(dates) == 1 else None,
+        "datas_encontradas": sorted(dates),
+        "datas_por_subdivisao": datas_por_sub,
+        "confirmar_data": confirmar_data,
         "etapa_num": etapa_num,
         "alerta_campeonato": " ".join(dict.fromkeys(([alerta_campeonato] if alerta_campeonato else []) + warnings)) or None,
         "subdivisoes": subdivisoes_encontradas

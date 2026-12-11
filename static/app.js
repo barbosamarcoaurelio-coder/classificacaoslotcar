@@ -860,8 +860,9 @@ async function executeParseBlog(payload) {
 function renderWizardStep2(parsed) {
   document.getElementById("wizardStep1").classList.add("hidden");
   document.getElementById("wizardStep2").classList.remove("hidden");
-  document.getElementById("wizardReviewStage").textContent =
-    `Etapa ${document.getElementById("wizardEtapaNum").value} · Data: ${document.getElementById("wizardEtapaData").value}`;
+  updateWizardReviewStage();
+
+  renderWizardDateConfirm(parsed);
 
   // Alerta de campeonato
   const alertEl = document.getElementById("wizardPostAlert");
@@ -941,9 +942,53 @@ function renderWizardStep2(parsed) {
   renderBlogManualComparison();
 }
 
+// Post com datas diferentes por subdivisão (ex.: GT1 07/12 e GT2 10/12):
+// a data do post é ignorada e o administrador confirma a data da etapa.
+function formatBrDate(iso) {
+  const [y, m, d] = String(iso || "").split("-");
+  return d ? `${d}/${m}/${y}` : iso;
+}
+
+function updateWizardReviewStage() {
+  document.getElementById("wizardReviewStage").textContent =
+    `Etapa ${document.getElementById("wizardEtapaNum").value} · Data: ${formatBrDate(document.getElementById("wizardEtapaData").value)}`;
+}
+
+function renderWizardDateConfirm(parsed) {
+  const box = document.getElementById("wizardDateConfirm");
+  const input = document.getElementById("wizardDateConfirmInput");
+  const check = document.getElementById("wizardDateConfirmCheck");
+  check.checked = false;
+  if (!parsed.confirmar_data) {
+    box.classList.add("hidden");
+    return;
+  }
+  const porSub = Object.entries(parsed.datas_por_subdivisao || {})
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([sub, d]) => `${sub}: ${formatBrDate(d)}`);
+  const lista = porSub.length ? porSub : (parsed.datas_encontradas || []).map(formatBrDate);
+  document.getElementById("wizardDateConfirmText").textContent =
+    `O post tem datas diferentes (${lista.join(" · ")}). Essas datas serão ignoradas: confirme abaixo a data oficial da etapa.`;
+  input.value = document.getElementById("wizardEtapaData").value;
+  input.onchange = () => {
+    document.getElementById("wizardEtapaData").value = input.value;
+    updateWizardReviewStage();
+  };
+  box.classList.remove("hidden");
+}
+
 // Salvar Resultados do Wizard
 async function handleSaveWizardResults() {
   const etapa = parseInt(document.getElementById("wizardEtapaNum").value);
+  if (state.wizardParsedData?.confirmar_data) {
+    const confirmed = document.getElementById("wizardDateConfirmInput").value;
+    if (!confirmed || !document.getElementById("wizardDateConfirmCheck").checked) {
+      alert("O post tem datas diferentes por subdivisão. Confirme a data da etapa antes de salvar.");
+      document.getElementById("wizardDateConfirm").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    document.getElementById("wizardEtapaData").value = confirmed;
+  }
   const data = document.getElementById("wizardEtapaData").value;
   const url_blog = document.getElementById("wizardBlogUrl").value.trim();
 
@@ -1023,6 +1068,7 @@ async function handleSaveWizardResults() {
         origem: "blog",
         url_blog: url_blog || null,
         auditoria_detalhes,
+        datas_no_post: state.wizardParsedData?.confirmar_data ? state.wizardParsedData.datas_por_subdivisao : null,
         novos_apelidos,
         decisoes_manuais,
         resultados_manuais_conferidos,
@@ -1121,6 +1167,11 @@ async function openAuditModal(championshipId, etapa) {
             line.textContent = `${sub}: ${rows.map(item => `${item.pos_no_blog}º ${item.nome_no_blog} → ${item.piloto}`).join(" · ")}`;
             card.appendChild(line);
           });
+        }
+        if (entry.datas_no_post && Object.keys(entry.datas_no_post).length) {
+          const line = document.createElement("p");
+          line.textContent = `Datas no post (ignoradas): ${Object.entries(entry.datas_no_post).map(([sub, d]) => `${sub} ${formatBrDate(d)}`).join(" · ")} · Data confirmada: ${formatBrDate(entry.data_confirmada)}`;
+          card.appendChild(line);
         }
         if (entry.pilotos_cadastrados?.length) {
           const line = document.createElement("p");

@@ -415,6 +415,18 @@
           <div id="wizardPostAlert" class="alert-warning hidden"></div>
           <p id="wizardReviewStage"></p>
 
+          <div id="wizardDateConfirm" class="card-option hidden">
+            <h4>📅 Confirme a data da etapa</h4>
+            <p id="wizardDateConfirmText" class="text-muted"></p>
+            <div class="form-group">
+              <label for="wizardDateConfirmInput">Data oficial da etapa</label>
+              <input type="date" id="wizardDateConfirmInput" class="form-control">
+            </div>
+            <label style="display:flex;gap:8px;align-items:center;">
+              <input type="checkbox" id="wizardDateConfirmCheck"> Confirmo que esta é a data da etapa
+            </label>
+          </div>
+
           <p class="text-muted">Confira a ordem de chegada de cada subdivisão. Nomes não reconhecidos podem ser vinculados a pilotos existentes ou cadastrados como novos.</p>
 
           <div id="wizardSubdivisionsContainer"></div>
@@ -630,7 +642,7 @@
 
   <script src="/static/html2canvas-1.4.1.min.js"></script>
   <script src="/static/classification-export.js?v=1"></script>
-  <script src="/static/app.js?v=14"></script>
+  <script src="/static/app.js?v=15"></script>
   <script src="/static/manual-stage.js?v=2"></script>
   <script>
     if ("serviceWorker" in navigator) {

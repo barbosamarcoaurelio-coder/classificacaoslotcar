@@ -1,8 +1,8 @@
-const CACHE_NAME = "gtracing-pwa-v12-editar";
+const CACHE_NAME = "gtracing-pwa-v13-datas";
 const STATIC_ASSETS = [
   "/",
   "/static/style.css?v=8",
-  "/static/app.js?v=14",
+  "/static/app.js?v=15",
   "/static/manual-stage.js?v=2",
   "/static/classification-export.js?v=1",
   "/static/html2canvas-1.4.1.min.js",

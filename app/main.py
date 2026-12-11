@@ -352,6 +352,7 @@ class SaveStageResultsRequest(BaseModel):
     origem: str = "manual" # "manual" ou "blog"
     url_blog: Optional[str] = None
     auditoria_detalhes: Optional[Dict[str, Any]] = None # detalhes do blog se aplicável
+    datas_no_post: Optional[Dict[str, str]] = None # datas diferentes por subdivisão no post (ignoradas)
     novos_apelidos: Optional[Dict[str, str]] = None # piloto -> novo apelido a salvar
     substituir_existentes: bool = False
     decisoes_manuais: Optional[Dict[str, str]] = None
@@ -518,6 +519,9 @@ def save_stage_results(req: SaveStageResultsRequest, admin: dict = Depends(requi
         "editado_manualmente": (req.origem == "manual" and str(req.etapa) in fontes_blog),
         "por_subdivisao": req.auditoria_detalhes or {}
     }
+    if req.datas_no_post:
+        audit_entry["datas_no_post"] = req.datas_no_post
+        audit_entry["data_confirmada"] = req.data
     anterior = auditoria.get(str(req.etapa))
     historico = list(anterior.get("historico", [])) if anterior else []
     if anterior:

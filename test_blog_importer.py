@@ -60,6 +60,16 @@ class BlogDiscoveryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "resultados diferentes"):
             parse_blog_content(HTML + TABLE.replace("Ana", "Bia"), [])
 
+    def test_different_dates_per_subdivision_ask_for_confirmation(self):
+        gt2 = TABLE.replace("10/11/2026", "13/11/2026").replace("(GT1)", "(GT2)").replace("Ana", "Bia")
+        parsed = parse_blog_content(HTML + gt2, [])
+        self.assertTrue(parsed["confirmar_data"])
+        self.assertIsNone(parsed["data_etapa"])
+        self.assertEqual(parsed["datas_por_subdivisao"], {"GT1": "2026-11-10", "GT2": "2026-11-13"})
+        self.assertEqual(set(parsed["subdivisoes"]), {"GT1", "GT2"})
+        self.assertIn("Confirme a data", parsed["alerta_campeonato"])
+        self.assertFalse(parse_blog_content(HTML, [])["confirmar_data"])
+
     def test_admin_search_and_preview_do_not_publish_without_save(self):
         with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {
             "DB_PATH": str(Path(directory) / "blog.db"), "DATABASE_URL": "",
