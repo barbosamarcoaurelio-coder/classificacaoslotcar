@@ -260,6 +260,97 @@ def apply_data_migrations(conn):
     _migrate_create_playoff(conn)
     _migrate_playoff_gt1_gt2(conn)
     _migrate_playoff_final_stage(conn)
+    _migrate_formula_stage2_fix(conn)
+
+# Em 18/12/2026 a 2ª etapa do Magneto Livre Playoff (17/12) foi importada por engano
+# na 2ª etapa da V Fórmula Magneto 2026. Volta o resultado original (post de 17/11),
+# conferido com a auditoria e com as imagens exportadas em 15/12/2026.
+FORMULA_ETAPA2_ORIGINAL = {
+    "GT1": ["Moch", "Gustavo", "Bruno", "Pezão", "Grego", "Anthero", "Marco Aurélio",
+            "Tchelli", "Eder Martins", "Rafael Lopes", "Helo Martins", "Luli"],
+    "GT2": ["Samuel", "Makalé", "Tony", "Pita", "Raul Marani", "Gerson Simionato", "Carioca",
+            "Edson Pedro", "Bola", "Boné", "Fonseca", "Marcos Guiduce", "Cavalca"],
+}
+FORMULA_ETAPA2_ERRADA_GT1 = ["Gustavo", "Rafael Lopes", "Rhanan", "Samuel", "Luli", "Moch", "Pezão",
+                             "Cordeiro", "Makalé", "Marco Aurélio", "Pita", "Grego", "Boné", "Tchelli",
+                             "Raul Marani", "Bruno"]
+# Pilotos que ganharam a categoria Fórmula Magneto só por causa da importação errada.
+FORMULA_ETAPA2_PILOTOS_ADICIONADOS = ["Adilson Miranda", "Damus", "Eurico Seródio", "Felipe Dutra",
+                                      "Felipinho", "Furlan", "Geraldo", "Marcelo Dutra", "Osmar", "Regis Bock"]
+
+def _migrate_formula_stage2_fix(conn):
+    c = conn.cursor()
+    nome_migracao = "2026-12-v-formula-etapa2-desfaz-playoff"
+    if _migration_done(c, nome_migracao):
+        return
+
+    c.execute("SELECT * FROM championships WHERE nome = ?", ("V Fórmula Magneto 2026",))
+    camp = c.fetchone()
+    resultados = json.loads(camp["resultados"]) if camp else {}
+    atual_gt1 = next((r for r in resultados.get("GT1", []) if r["etapa"] == 2), None)
+    # Só corrige se a etapa ainda estiver com o resultado do playoff.
+    if camp and atual_gt1 and atual_gt1["ordem_de_chegada"] == FORMULA_ETAPA2_ERRADA_GT1:
+        data = "2026-11-17"
+        url = "https://gtautomodelismo.blogspot.com/2026/11/2-etapa-v-formula-magneto-2026.html"
+        for sub, ordem in FORMULA_ETAPA2_ORIGINAL.items():
+            resultados[sub] = [r for r in resultados.get(sub, []) if r["etapa"] != 2]
+            resultados[sub].append({"etapa": 2, "data": data, "ordem_de_chegada": ordem, "origem": "blog"})
+            resultados[sub].sort(key=lambda r: r["etapa"])
+
+        datas = json.loads(camp["datas_das_etapas"])
+        datas[1] = data
+        fontes = json.loads(camp["fontes_blog"])
+        fontes["2"] = url
+
+        auditoria = json.loads(camp["auditoria"])
+        anterior = auditoria.get("2") or {}
+        historico = list(anterior.get("historico", []))
+        if anterior:
+            historico.append({k: v for k, v in anterior.items() if k != "historico"})
+        auditoria["2"] = {
+            "url": url,
+            "origem": "correcao",
+            "registrado_em": datetime.now().isoformat(),
+            "usuario": "correção administrativa",
+            "observacao": "Resultado do Magneto Livre Playoff (2ª etapa, 17/12/2026) importado por engano. "
+                          "Restaurada a ordem original do post de 17/11/2026.",
+            "ordem_de_chegada": FORMULA_ETAPA2_ORIGINAL,
+            "pilotos_cadastrados": [],
+            "decisoes_manuais": {},
+            "resultados_manuais_conferidos": {},
+            "editado_manualmente": False,
+            "por_subdivisao": {},
+            "historico": historico,
+        }
+        c.execute(
+            "UPDATE championships SET resultados = ?, datas_das_etapas = ?, fontes_blog = ?, auditoria = ? WHERE id = ?",
+            (json.dumps(resultados, ensure_ascii=False), json.dumps(datas), json.dumps(fontes, ensure_ascii=False),
+             json.dumps(auditoria, ensure_ascii=False), camp["id"]),
+        )
+
+        # Tira a Fórmula Magneto de quem só ganhou a categoria pela importação errada.
+        c.execute("SELECT resultados FROM championships WHERE categoria = ?", ("Fórmula Magneto",))
+        correram = {
+            nome
+            for row in c.fetchall()
+            for etapas in json.loads(row["resultados"]).values()
+            for r in etapas
+            for nome in r.get("ordem_de_chegada", [])
+        }
+        for nome in FORMULA_ETAPA2_PILOTOS_ADICIONADOS:
+            if nome in correram:
+                continue
+            c.execute("SELECT id, provas FROM pilots WHERE nome = ?", (nome,))
+            row = c.fetchone()
+            if not row:
+                continue
+            provas = json.loads(row["provas"])
+            novas = [p for p in provas if p.get("categoria") != "Fórmula Magneto"]
+            if novas != provas:
+                c.execute("UPDATE pilots SET provas = ? WHERE id = ?", (json.dumps(novas, ensure_ascii=False), row["id"]))
+
+    _mark_migration(c, nome_migracao)
+    conn.commit()
 
 def _migrate_playoff_final_stage(conn):
     """A grande final de 21/01/2027 vira a 5ª etapa do playoff e soma pontos."""
